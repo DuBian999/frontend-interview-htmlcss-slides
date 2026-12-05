@@ -31,6 +31,7 @@ body{
 }
 /* 内容自动缩放适配：由 JS 计算 --fit 保证任何视口都不溢出 */
 .slide-inner{
+  position:relative;
   width:100%;flex:1;min-height:0;
   display:flex;flex-direction:column;
   transform:scale(var(--fit,1));transform-origin:top left;
@@ -70,12 +71,13 @@ strong,.hl{color:var(--accent);font-weight:700}
 
 /* ============ 封面 ============ */
 .cover{justify-content:center}
+.cover .slide-inner{padding-left:clamp(20px,3.5vw,52px)}
 .cover .big{
   font-size:clamp(52px,9vw,120px);line-height:1.05;color:#fff;font-weight:900;letter-spacing:-.03em;margin:18px 0 6px;
 }
 .cover .sub{font-size:clamp(28px,5vw,64px);color:var(--accent);font-weight:800;letter-spacing:-.02em}
 .cover .meta{margin-top:34px;color:var(--ink-2);font-size:clamp(14px,1.4vw,19px);line-height:1.8}
-.cover .stripe{position:absolute;left:var(--pad-x);top:24%;width:5px;height:40%;background:var(--accent)}
+.cover .stripe{position:absolute;left:0;top:24%;width:5px;height:40%;background:var(--accent)}
 .cover .dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
 /* ============ 目录 ============ */
