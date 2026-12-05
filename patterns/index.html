@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>五、设计模式、虚拟列表、大文件上传、国际化 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 03</div>
+  <div class="big reveal">设计模式、虚拟列表、大文件上传、国际化</div>
+  <div class="sub reveal">高阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 19 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 19 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>平时在前端开发中，你使用过或者见过哪些设计模式呢？是如何应用的呢？</b><span>6 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>平时在阅读源码中，见到 Vue、React 源码中有应用哪些设计模式呢？</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>解释什么是单例模式以及如何在 JavaScript 中实现它。</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>描述观察者模式和发布/订阅模式的区别及各自的使用场景。</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>如何在前端应用中应用策略模式来优化多条件分支语句？</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>工厂模式和抽象工厂模式在前端开发中有哪些应用？</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>在前端框架（如 Vue 或 React）中，组件通信有哪些方式可以体现观察者模式</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>解释虚拟列表的工作原理。为什么它能提高长列表的性能？</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>描述实现虚拟列表的基本步骤和关键技术点。</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>在实现虚拟列表时，如何处理不同高度的列表项？</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>考虑到性能优化，实现虚拟列表时应该注意哪些细节？</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>描述大文件上传的基本流程以及它为什么会是一个挑战。</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>什么是切片上传？解释它如何解决大文件上传的问题。</b><span>6 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>描述如何在前端实现文件切片以及切片上传的过程。</b><span>6 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>如何实现大文件的断点续传？</b><span>7 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>在实现大文件上传功能时，如何优化用户体验？</b><span>6 个要点</span></span><span class="p num">17</span></div><div class="toc-item" data-goto="18"><span class="n num">17</span><span class="t"><b>解释什么是前端国际化（i18n）和本地化（l10n）？它们之间有什么区别？</b><span>6 个要点</span></span><span class="p num">18</span></div><div class="toc-item" data-goto="19"><span class="n num">18</span><span class="t"><b>在 React 应用中实现国际化有哪些常用的库或工具？请描述其使用方法。</b><span>6 个要点</span></span><span class="p num">19</span></div><div class="toc-item" data-goto="20"><span class="n num">19</span><span class="t"><b>在进行前端国际化时，如何优化性能，避免加载不必要的资源？</b><span>6 个要点</span></span><span class="p num">20</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / ANSWER</div>
+  <h2 class="title reveal">平时在前端开发中，你使用过或者见过哪些设计模式呢？是如何应用的呢？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心结论：</b><p>前端常用的设计模式有单例、工厂、策略、观察者、发布订阅、代理、装饰器、适配器、组合、命令、迭代器、模块等，关键是知道各自解决的问题而不是死记定义。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>实用举例：</b><p>单例用于全局状态或缓存实例，如登录弹窗只创建一个；策略模式用配置对象替代大量 if else 分支；观察者用于事件监听与响应式更新；代理用于图片懒加载与 Vue3 的响应式拦截；装饰器用于日志、埋点等横切逻辑。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原理：</b><p>设计模式的本质是把变化点隔离出来：创建型解决对象怎么造，结构型解决对象怎么组合，行为型解决对象怎么交互与职责分配。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>我会在多条件分支场景用策略对象映射，在需要统一创建复杂对象时用工厂，在跨模块通信时用事件总线做发布订阅，真正落地时优先简单可读，不为套模式而套。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>过度设计是常见坑，简单场景硬套抽象工厂或访问者只会增加理解成本；JS 缺少接口约束，模式实现要靠约定和 TypeScript 类型保障。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能强调模式是特定场景下的取舍方案，并说出单一职责、开闭原则这些背后的设计原则。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / ANSWER</div>
+  <h2 class="title reveal">平时在阅读源码中，见到 Vue、React 源码中有应用哪些设计模式呢？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心结论：</b><p>Vue 与 React 源码大量运用观察者、发布订阅、代理、工厂、组合、单例等模式，理解它们有助于读懂框架设计思想。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>Vue 举例：</b><p>Vue2 响应式用 Object.defineProperty 做数据劫持配合 Dep 与 Watcher 实现观察者模式；Vue3 改用 Proxy 代理整个对象，解决数组下标与新增属性的监听盲区；编译器用工厂方法创建不同节点，指令系统体现策略模式。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>React 举例：</b><p>React 的事件系统用事件委托与合成事件，体现适配器与代理；Hooks 用链表保存状态，体现迭代器与状态封装；Fiber 架构把渲染拆成可中断单元，体现命令与职责链思想；Context 是发布订阅的实现。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>原理：</b><p>框架核心是依赖收集与派发更新：读数据时收集依赖，写数据时通知订阅者更新，这是观察者模式的典型变体。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>读懂这些模式后能解释为什么 Vue3 响应式更强、为什么 Hooks 不能条件调用（链表顺序依赖），把原理和坑点串起来。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能说出发布订阅与观察者在框架里的具体落点，例如 Vue 的事件总线与 React 的 Context 订阅，体现源码级理解。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / ANSWER</div>
+  <h2 class="title reveal">解释什么是单例模式以及如何在 JavaScript 中实现它。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>单例模式保证一个类只有一个实例，并提供一个全局访问点，常用于需要唯一对象的场景。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>核心是把构造函数私有化或加访问限制，内部用一个变量缓存实例，首次调用创建、后续直接返回；JS 无真正私有构造，可用闭包或静态属性实现。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>实现：</b><p>用闭包封装实例变量，对外暴露获取实例的静态方法，方法内判断实例为空才创建；或用 ES6 静态字段加私有字段语法实现，注意多线程语言还要考虑加锁，JS 单线程无需加锁。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>适合全局缓存、日志对象、登录弹窗、WebSocket 连接管理、浏览器端 store 实例，避免重复创建造成状态不一致与资源浪费。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>别滥用单例制造隐式全局依赖，导致模块耦合和测试困难；热更新或多次打包可能产生多个实例副本。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能对比单例与模块模式：ES Module 本身天然单例，导出对象即可达到同样效果，体现对 JS 特性的理解。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / 对比</div>
+  <h2 class="title reveal">描述观察者模式和发布/订阅模式的区别及各自的使用场景。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>观察者模式中目标对象直接维护观察者列表，状态变化时通知它们，观察者与目标相互知道；发布订阅模式引入事件中心，发布者与订阅者彼此不知道对方存在。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>区别：</b><p>观察者是紧耦合的一对多依赖，目标直接调用观察者方法；发布订阅通过中介解耦，按事件主题通信，耦合度更低、更灵活。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原理：</b><p>观察者靠目标保存订阅者引用并在 notify 时遍历调用 update；发布订阅靠事件总线维护主题到回调列表的映射，发布时找到对应主题的回调逐个执行。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>观察者适合组件内部状态联动，如 Vue 响应式；发布订阅适合跨模块、跨系统通信，如事件总线、消息中间件、埋点系统。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>两种模式都要在卸载时取消订阅，否则内存泄漏；发布订阅过度使用会让调用链变隐蔽，排查问题困难，要控制使用范围。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能指出发布订阅是观察者的解耦升级版，并说出各自典型代表：观察者如响应式依赖，发布订阅如 EventEmitter 与消息队列。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / ANSWER</div>
+  <h2 class="title reveal">如何在前端应用中应用策略模式来优化多条件分支语句？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>策略模式定义一组可互换的算法或规则并封装起来，运行时根据条件选择其中一种执行，用来替代if else或 switch 的堆叠。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>把每个分支逻辑抽成独立函数或对象方法，用一个映射表把条件键与策略函数对应起来，调用时按条件取出策略执行，新增规则只改映射表不改主流程。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>实现：</b><p>在 JS 中用普通对象或 Map 作策略表，键是业务类型、值是处理函数；校验场景可把必填、长度、格式等规则拆成函数数组依次执行，返回错误信息或真值。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>常用于表单校验、不同折扣计算、多种支付方式、不同文件类型的解析、权限判断等规则多变的场景，配合 TypeScript 可给策略表加类型约束。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>策略函数要保持统一入参与返回值，否则调用方难以泛化；避免过度拆分导致策略碎片化，简单两三个分支用 if 反而更清晰。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能用策略模式解释表驱动开发的优势，并说出它符合开闭原则：加新规则无需修改已有分支代码。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / ANSWER</div>
+  <h2 class="title reveal">工厂模式和抽象工厂模式在前端开发中有哪些应用？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>工厂模式用一个工厂函数或类负责创建对象，隐藏具体构造细节；抽象工厂提供一个创建一系列相关对象的接口，无需指定它们的具体类。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>简单工厂按参数返回不同产品实例；工厂方法把创建交给子类决定；抽象工厂再上升一层，创建的是一组产品族，适合需要成套替换的场景。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>实战：</b><p>前端中组件库按配置创建不同按钮或图表、根据环境创建不同请求实例、根据文件类型创建不同解析器，都是工厂模式；主题切换时成套创建按钮、输入框、图标则体现抽象工厂思想。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>价值：</b><p>把对象创建与使用解耦，调用方只依赖抽象接口，切换具体实现时改动集中在一处，符合依赖倒置与开闭原则。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>JS 动态类型下抽象工厂容易写得过重，很多场景一个配置映射就够；别为了模式而造出大量空壳类。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能说出 React.createElement 本身就是工厂方法的体现，把 JSX 转成元素对象，体现与框架的关联。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">在前端框架（如 Vue 或 React）中，组件通信有哪些方式可以体现观察者模式？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心结论：</b><p>组件通信中很多机制本质都是观察者模式：父传子用属性单向数据流，子通知父用自定义事件回调，跨层级用 Context 或状态管理库订阅。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>Vue 举例：</b><p>子组件通过 emit 触发父组件监听的事件，父组件持有回调并响应，是观察者模式；父传子 prop 是单向依赖；provide 与 inject 配合响应式可实现跨层级依赖传递。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>React 举例：</b><p>子组件调用父组件传入的回调函数通知状态变化；Context 的 Provider 维护订阅者、value 变化驱动 Consumer 重渲染，是典型的发布订阅；useSyncExternalStore 用于订阅外部存储。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>原理：</b><p>本质是状态持有者维护依赖列表，状态变化时通知消费者更新视图，响应式依赖收集就是自动化的观察者注册过程。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>回调与事件要在组件卸载时解绑，尤其全局事件总线容易造成内存泄漏；避免层层透传（prop drilling），深层通信改用 Context 或状态管理。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能对比受控与非受控组件在观察者链路上的差异，并说明单向数据流为何让观察者关系更可预测、易调试。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / 流程</div>
+  <h2 class="title reveal">解释虚拟列表的工作原理。为什么它能提高长列表的性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>虚拟列表是一种只渲染可视区域及少量缓冲区内列表项的技术，用少量 DOM 节点模拟出海量数据的滚动效果。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>根据容器高度和单项高度算出可视范围内的索引起止，只把这段数据渲染成真实节点，用一个高度等于总数据量的占位元素撑出滚动条；滚动时重新计算起止索引并替换渲染内容。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>性能收益：</b><p>DOM 节点数从与数据量线性增长降为与视口高度相关，大幅减少节点创建、布局与重绘开销，同时降低内存占用，避免长列表卡顿。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>关键要素：</b><p>需要滚动容器、可视区高度、滚动偏移 scrollTop、单项高度、缓冲区项数、总高度占位层与绝对定位的内容层。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>缓冲区太小会在快速滚动时出现白屏；滚动事件要用 requestAnimationFrame 节流，避免与布局抖动叠加。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能说出适用场景：聊天记录、长表格、商品流等数据量大的列表，并指出数据只有几百条时引入虚拟列表反而增加复杂度。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / 流程</div>
+  <h2 class="title reveal">描述实现虚拟列表的基本步骤和关键技术点。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>步骤一：</b><p>确定容器与尺寸：给滚动容器固定高度，获取可视区高度，测量或约定列表项高度，据此算出可视项数与总内容高度。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>步骤二：</b><p>计算渲染区间：监听滚动拿到 scrollTop，用 scrollTop 除以项高得到起始索引，起始索引加可视项数得到结束索引，并前后各扩展若干项作为缓冲。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>步骤三：</b><p>渲染与定位：只渲染区间内的数据项，用绝对定位或 transform 把内容层偏移到正确位置，外层占位元素高度设为总数据量乘以项高以保持滚动条正确。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>步骤四：</b><p>滚动优化：滚动回调用 requestAnimationFrame 合帧，避免同步计算阻塞；复用节点或靠框架 diff 减少重建。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>关键点：</b><p>起止索引计算、占位高度、内容偏移三者必须一致，否则出现跳动或错位；数据变化时重新计算总高度与可视区间。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>别用 scroll 事件里直接读 offset 触发强制同步布局；容器高度变化或窗口 resize 要重新测量更新可视项数。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / 对比</div>
+  <h2 class="title reveal">在实现虚拟列表时，如何处理不同高度的列表项？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心难点：</b><p>不定高列表无法用 scrollTop 除以固定项高直接算索引，必须维护每项高度与前缀和才能由滚动位置反查起始项。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>方案一：</b><p>预测量：先渲染一遍或用测量组件获取每项真实高度，缓存高度数组并构建前缀和数组，用二分查找根据 scrollTop 定位起始索引，总高度取最后一项前缀和。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>方案二：</b><p>预估加动态修正：先给预估高度计算区间，渲染后用 ResizeObserver 观察真实节点高度，发现偏差就更新高度表与前缀和，并修正内容偏移。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>定位处理：</b><p>由于前面项高度可能变化，内容层偏移不能简单用索引起点乘高度，要用二分得到的累计高度作为 transform 的位移量。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>聊天列表、评论流常用预估高度加动态测量；表格类固定高度场景用定高虚拟列表即可，不要为了通用性牺牲性能。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>高度变化后如果不维护滚动锚点，会出现视觉跳动；滚动到底部要保留 autoScroll 标记，数据追加时自动贴底。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">考虑到性能优化，实现虚拟列表时应该注意哪些细节？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>事件优化：</b><p>滚动事件高频触发，要用 requestAnimationFrame 节流或防抖合并，把计算集中到一帧内，避免在回调里做大量同步布局读取。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>减少重排：</b><p>内容层用 transform 位移代替修改 top，transform 不触发重排；列表项设固定尺寸减少布局抖动，占位层高度一次设定。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>渲染优化：</b><p>缓冲区大小适中（一般视口外三到五项），过大渲染浪费、过小滚动露白；列表项组件用 memo 或 shouldComponentUpdate 避免无关重渲染。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>数据处理：</b><p>数据源做浅层不可变更新，避免在渲染期做过滤排序；索引计算用二分查找代替线性累加，尤其不定高场景。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>内存优化：</b><p>及时销毁离开视口的复杂节点或回收复用，图片用懒加载；避免在列表项里创建大量闭包与临时对象。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>别在滚动回调里调用 setState 过于频繁导致渲染雪崩；要区分快速滚动与慢速滚动，必要时快速滚动时降低渲染精度。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / 流程</div>
+  <h2 class="title reveal">描述大文件上传的基本流程以及它为什么会是一个挑战。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>基本流程：</b><p>选择文件后计算文件唯一标识，向服务端查询是否已上传过，若没有则把文件切成多片并逐片或并发上传，全部完成后通知服务端合并分片，最后校验合并结果。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>为何困难：</b><p>大文件受网络波动、超时、浏览器内存限制影响大，单次请求上传几 GB 极易失败且失败只能重头来，用户等待时间长、体验差。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>技术挑战：</b><p>需要解决切片与标识、并发控制、失败重试、进度统计、断点续传、秒传去重、服务端合并与内存占用等一系列问题。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>唯一标识：</b><p>通常用文件内容哈希（如 MD5）做标识以支持秒传和断点续传，超大文件全量算哈希耗时长，可用抽样哈希加文件大小做折中。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战要点：</b><p>并发上传要限制并发数避免占满连接；每片带序号与文件标识，服务端按序号落盘；合并后校验哈希确认完整性。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>别用一次 FormData 直接上传超大文件；服务端也要限制请求体大小并流式写盘，避免一次性读入内存导致 OOM。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / ANSWER</div>
+  <h2 class="title reveal">什么是切片上传？解释它如何解决大文件上传的问题。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>切片上传是把大文件按固定大小（如 2 到 5MB）切成若干小块，分别上传，服务端收齐后按顺序合并还原原文件。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>解决问题：</b><p>每片请求体积小、成功率高，失败只需重传单片而非整个文件；可并发上传提升速度，并天然支持断点续传与进度细分。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原理：</b><p>前端用 Blob 的 slice 方法按字节范围切分，每片标记为文件哈希加序号；服务端按标识建临时目录存分片，收到合并指令后按序号拼接成完整文件。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>优势：</b><p>降低单次请求失败成本、提高带宽利用率、便于精确显示进度、支持暂停续传与秒传。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>切片大小要权衡：太小请求数多、开销大，太大单片失败重传成本高；分片序号必须是数值序而非字符串序，否则第十片排在第九片前。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能提到服务端合并要流式追加、避免全部读入内存，并可用 Content-Range 等标准头表达分片范围。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / 流程</div>
+  <h2 class="title reveal">描述如何在前端实现文件切片以及切片上传的过程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>切片：</b><p>用 Blob.slice 按固定字节大小切割 File 对象，得到多个 Blob 分片，每个分片携带所属文件的唯一标识与序号。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>计算标识：</b><p>用 FileReader 或 crypto 配合增量哈希库读取文件计算 MD5，作为文件唯一标识；为减少卡顿可在 Web Worker 中计算，避免阻塞主线程。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>构造请求：</b><p>把每片封装成 FormData，附上文件哈希、片序号、总分片数与文件名等元信息，用 fetch 或 XMLHttpRequest 发送。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>并发控制：</b><p>维护一个请求池限制同时进行的上传数，用 Promise.race 或任务队列调度，完成一片就补上下一片，避免一次性发起成百上千请求。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>汇总：</b><p>所有分片上传成功后请求服务端合并接口，服务端按序号拼接并落盘，前端收到成功响应后展示结果。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>FormData 无法直接显示单片进度，可用 XMLHttpRequest 的 upload.onprogress 监听；切片与哈希计算要注意大文件内存占用，用流式或分片方式处理。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / ANSWER</div>
+  <h2 class="title reveal">如何实现大文件的断点续传？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心思路：</b><p>每个分片上传成功后服务端记录已收到的分片序号，网络中断或暂停后重新上传时先查询已上传列表，只补传缺失分片，避免从头重来。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>前置查询：</b><p>上传开始前带上文件哈希请求接口，返回已上传的分片序号集合；若服务端已有完整文件则直接秒传成功。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>过程保障：</b><p>每片上传成功收到确认后再标记完成；失败自动重试并设上限；暂停时取消进行中的请求并保留已完成任务队列，恢复时从断点继续。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>本地续传：</b><p>也可用 IndexedDB 缓存分片与上传状态，刷新页面后恢复进度，适合对续传要求高的场景。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>复杂度：</b><p>要处理服务端分片过期清理、文件哈希一致性与并发乱序到达的问题，通常服务端按序号落盘不依赖到达顺序。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>别仅靠前端本地记录，换设备或清缓存就丢失；查询接口返回的分片必须与当前文件哈希严格匹配，否则会串错文件。</p></div></div><div class="list-row"><span class="idx num">07</span><div class="body"><b>加分点：</b><p>能说出秒传、断点续传、普通上传三者的关系：秒传是文件级复用，断点续传是分片级复用，都依赖可靠的文件唯一标识。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">在实现大文件上传功能时，如何优化用户体验？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>进度反馈：</b><p>按已成功分片数占总分片数计算总体进度，配合动画与百分比实时展示；单片可用 XHR 的上传进度事件细化，让用户感知到推进。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>可交互控制：</b><p>提供暂停、继续、取消按钮；暂停时取消在途请求并保存状态，继续时从断点恢复，取消时清理临时分片与本地缓存。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>速率与状态：</b><p>展示实时速度、剩余时间与当前状态，失败时明确提示并提供重试按钮，避免用户面对无反馈的长等待。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>后台上传：</b><p>利用分片加任务队列让上传不阻塞页面交互；必要时用 Web Worker 计算哈希，避免界面卡顿。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>体验细节：</b><p>上传中允许切换页面不丢失进度（依赖服务端记录或本地持久化）；即将完成提前预览或显示后处理提示，降低等待焦虑。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>进度条要基于成功确认的分片而非已发出的请求，否则会出现进度到 100 但合并未完成；取消要同步清理服务端临时文件。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 17 题">
+  <div class="eyebrow reveal">Q17 / 对比</div>
+  <h2 class="title reveal">解释什么是前端国际化（i18n）和本地化（l10n）？它们之间有什么区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>国际化 i18n 是设计和开发产品时让它能适配多种语言与地区、无需改动代码即可切换；本地化 l10n 是在具体地区落地时翻译文案、适配日期货币等本地习惯的过程。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>关系：</b><p>i18n 是能力与架构准备，l10n 是具体实施；先做好国际化架构，才能高效完成各语言的本地化。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>差异：</b><p>i18n 关注文案抽取、语言切换机制、字符集与布局弹性；l10n 关注翻译质量、数字日期货币格式、时区、计量单位、图片与合规。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>前端通常把文案抽成语言包，按 key 取值并支持插值与复数规则；日期和货币用 Intl API 或 dayjs 等库按 locale 格式化。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>别把文案硬编码在组件里，否则后期抽取成本极高；德语等长词会撑破布局，界面要弹性；注意从右到左语言（如阿拉伯语）的镜像布局。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能说出复数形式与变量顺序在不同语言中的差异，强调不能简单拼接字符串，要用带占位符的模板。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 18 题">
+  <div class="eyebrow reveal">Q18 / ANSWER</div>
+  <h2 class="title reveal">在 React 应用中实现国际化有哪些常用的库或工具？请描述其使用方法。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>常用库：</b><p>react-i18next（基于 i18next，功能最全，支持命名空间、插值、复数与懒加载）、react-intl（FormatJS 生态，格式化能力遵循 ICU 标准）、Lingui 以及轻量方案如 useIntl 自封装。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>react-i18next 用法：</b><p>初始化 i18next 配置语言资源与语言检测，用 I18nextProvider 包裹应用，组件内用 useTranslation 拿到 t 函数，通过 t(key) 取文案并传参插值，切换语言调用 changeLanguage。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>react-intl 用法：</b><p>用 IntlProvider 提供 locale 与消息表，组件内用 FormattedMessage 或 useIntl 的 formatMessage 取文案，日期数字用 FormattedDate、FormattedNumber 等组件格式化。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>工程实践：</b><p>按模块拆分命名空间避免单个语言包过大；语言包用 JSON 管理并接入翻译平台；缺省语言兜底，缺失 key 在开发 environment 下告警。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>踩坑：</b><p>语言切换后组件必须重渲染，注意缓存与 memo 的影响；复数与插值规则要按库规范写，避免手动拼接。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能对比两点：react-i18next 生态与插件丰富、切换灵活，react-intl 格式化严格遵循标准、适合复杂格式，按项目规模选择。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 19 题">
+  <div class="eyebrow reveal">Q19 / 流程</div>
+  <h2 class="title reveal">在进行前端国际化时，如何优化性能，避免加载不必要的资源？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>按需加载：</b><p>语言包按语言与命名空间拆分，用动态 import 只加载当前语言与当前模块所需文案，避免一次性打包所有语言导致体积膨胀。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>代码分割：</b><p>结合路由做语言资源的代码分割，进入某页面时再加载对应命名空间；用预加载在空闲时提前拉取可能用到的语言包。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>缓存：</b><p>已加载的语言缓存在内存，切换语言不重复请求；配合浏览器缓存与 CDN 分发静态语言包。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>渲染优化：</b><p>避免翻译函数每次渲染都做复杂查找，可缓存 t 函数结果；语言切换时只更新必要的 Provider 上下文，减少整树重渲染。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>构建优化：</b><p>用 Tree Shaking 剔除未用文案，抽取公共文案减少重复；对 ICU 消息可预编译为函数，省去运行时解析开销。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>踩坑：</b><p>别在渲染期同步加载语言包造成闪烁，要先加载完成再挂载应用或展示过渡态；缺失 key 的兜底逻辑要高效，避免频繁异常捕获。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 高阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">五、设计模式、虚拟列表、大文件上传、国际化　|　共 19 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

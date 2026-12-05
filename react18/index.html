@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>一、React18相关面试题 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 02</div>
+  <div class="big reveal">React18相关面试题</div>
+  <div class="sub reveal">进阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 40 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 40 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>React 核心源码解读</b><span>5 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>Redux 核心源码解读</b><span>5 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>React 设计理念，它的理念是什么？和 Vue 有什么异同？</b><span>5 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>什么是 React 的事件机制，和普通事件有什么区别？请解释其工作原理。</b><span>5 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>ReactComponent 和 ReactPureComponent 之间的区</b><span>5 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>什么是 React 的高阶组件（HOC）？它与普通组件有何不同？请在现代场景下如</b><span>5 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>在 React 中，哪些方法或操作会触发组件重新渲染？当一个组件重新渲染时，re</b><span>5 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>如何避免在 React 中进行不必要的渲染，以提高应用性能？</b><span>5 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>setState 在 React 中的调用原理是什么？调用 setState 后</b><span>5 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>setState 调用的过程是同步的还是异步的？</b><span>5 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>React 中 setState 的批量更新具体是如何实现的？</b><span>5 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>React 的生命周期包括哪些阶段？每个阶段都有哪些方法？</b><span>5 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>在 React 的哪个生命周期阶段可以进行性能优化？这种优化的原理是什么？</b><span>5 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>什么是 React 的严格模式？它有什么作用？</b><span>5 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>React 中组件间通信的方式有哪些？各适用于什么场景？</b><span>5 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>React-Router 的实现原理是什么？它是如何在 React 应用中管理路</b><span>5 个要点</span></span><span class="p num">17</span></div><div class="toc-item" data-goto="18"><span class="n num">17</span><span class="t"><b>对 Redux 的理解是什么？它主要解决了哪些问题？</b><span>5 个要点</span></span><span class="p num">18</span></div><div class="toc-item" data-goto="19"><span class="n num">18</span><span class="t"><b>Redux 的工作流程及其原理是怎样的？</b><span>5 个要点</span></span><span class="p num">19</span></div><div class="toc-item" data-goto="20"><span class="n num">19</span><span class="t"><b>在 Redux 中，同步请求应如何处理？Redux 中间件是什么？如何编写 Re</b><span>6 个要点</span></span><span class="p num">20</span></div><div class="toc-item" data-goto="21"><span class="n num">20</span><span class="t"><b>Redux 状态管理器与全局对象来保存数据有什么不同？</b><span>6 个要点</span></span><span class="p num">21</span></div><div class="toc-item" data-goto="22"><span class="n num">21</span><span class="t"><b>Redux 与 MobX 有什么区别？如何选择它们？</b><span>5 个要点</span></span><span class="p num">22</span></div><div class="toc-item" data-goto="23"><span class="n num">22</span><span class="t"><b>Redux 与 Vuex 有何区别？它们共有的设计思想是什么？</b><span>5 个要点</span></span><span class="p num">23</span></div><div class="toc-item" data-goto="24"><span class="n num">23</span><span class="t"><b>什么是 React Hooks，为什么 React 团队引入了 Hooks？</b><span>5 个要点</span></span><span class="p num">24</span></div><div class="toc-item" data-goto="25"><span class="n num">24</span><span class="t"><b>useState 和类组件的 state 有什么区别？</b><span>6 个要点</span></span><span class="p num">25</span></div><div class="toc-item" data-goto="26"><span class="n num">25</span><span class="t"><b>自定义 Hook 是什么，如何创建一个自定义 Hook？</b><span>5 个要点</span></span><span class="p num">26</span></div><div class="toc-item" data-goto="27"><span class="n num">26</span><span class="t"><b>请解释 useCallback 和 useMemo 的区别及其使用场景。</b><span>6 个要点</span></span><span class="p num">27</span></div><div class="toc-item" data-goto="28"><span class="n num">27</span><span class="t"><b>描述 useEffect 与 useLayoutEffect 在 React 中</b><span>6 个要点</span></span><span class="p num">28</span></div><div class="toc-item" data-goto="29"><span class="n num">28</span><span class="t"><b>使用 React Hooks 时需要遵守哪些限制和规则？</b><span>6 个要点</span></span><span class="p num">29</span></div><div class="toc-item" data-goto="30"><span class="n num">29</span><span class="t"><b>请解释 React 为什么追加 Hook 的形态？Hooks 的原理是什么？</b><span>6 个要点</span></span><span class="p num">30</span></div><div class="toc-item" data-goto="31"><span class="n num">30</span><span class="t"><b>什么是 React Fiber，它如何改善了 React 应用的性能？</b><span>6 个要点</span></span><span class="p num">31</span></div><div class="toc-item" data-goto="32"><span class="n num">31</span><span class="t"><b>在 React Fiber 中，什么是 Fiber 节点，它如何与传统的 Rea</b><span>6 个要点</span></span><span class="p num">32</span></div><div class="toc-item" data-goto="33"><span class="n num">32</span><span class="t"><b>React Fiber 的协调算法（Reconciliation）与之前的版本有</b><span>6 个要点</span></span><span class="p num">33</span></div><div class="toc-item" data-goto="34"><span class="n num">33</span><span class="t"><b>什么是虚拟 DOM，以及它如何帮助提升 React 应用的性能？</b><span>6 个要点</span></span><span class="p num">34</span></div><div class="toc-item" data-goto="35"><span class="n num">34</span><span class="t"><b>React 的 Diff 算法是如何工作的（也称为 Reconciliation</b><span>6 个要点</span></span><span class="p num">35</span></div><div class="toc-item" data-goto="36"><span class="n num">35</span><span class="t"><b>React 在处理列表时为什么推荐使用唯一的 key 属性，这与 Diff 算法</b><span>6 个要点</span></span><span class="p num">36</span></div><div class="toc-item" data-goto="37"><span class="n num">36</span><span class="t"><b>React 与 Vue 的 diff 算法在实现上有什么区别？</b><span>6 个要点</span></span><span class="p num">37</span></div><div class="toc-item" data-goto="38"><span class="n num">37</span><span class="t"><b>React 将引入了哪些重要的新特性？简单介绍一下。</b><span>6 个要点</span></span><span class="p num">38</span></div><div class="toc-item" data-goto="39"><span class="n num">38</span><span class="t"><b>在 React 17 中，事件处理机制经历了哪些变化？特别是与之前版本相比，事件</b><span>6 个要点</span></span><span class="p num">39</span></div><div class="toc-item" data-goto="40"><span class="n num">39</span><span class="t"><b>React 18 引入了自动批处理，请解释什么是批处理，以及自动批处理如何改变了</b><span>5 个要点</span></span><span class="p num">40</span></div><div class="toc-item" data-goto="41"><span class="n num">40</span><span class="t"><b>React 18 引入了新的协调器（Concurrent Mode），请从源码角</b><span>6 个要点</span></span><span class="p num">41</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / ANSWER</div>
+  <h2 class="title reveal">React 核心源码解读</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>React 核心由 react 包与 react-dom 包构成，react 负责描述 UI 的抽象即元素与 Hooks，react-dom 负责把抽象映射到真实宿主环境。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>核心流程是协调与提交两阶段。协调阶段从 root 递归构建 Fiber 树，计算 diff 产出 effectList；提交阶段遍历 effectList 同步执行 DOM 增改删与生命周期。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>ReactElement 是轻量描述对象，由 type、key、props、ref 构成；Fiber 是工作单元，保存 stateNode 以及 return、child、sibling 指针形成链表树。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>阅读源码建议从 createElement、render、scheduleUpdateOnFiber 入口切入，沿 performUnitOfWork 与 completeUnitOfWork 理解可中断的 workLoop。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>调度由 Scheduler 包负责，通过 MessageChannel 实现时间切片，Lane 模型取代旧版 expirationTime 表达优先级。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / ANSWER</div>
+  <h2 class="title reveal">Redux 核心源码解读</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Redux 是状态容器，核心 API 是 createStore、combineReducers、applyMiddleware、bindActionCreators，遵循单一状态树与单向数据流。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>createStore 内部维护 currentState 与 currentReducer，dispatch 时依次调用 middleware 链，最终执行 reducer 计算新 state，再通知所有 subscribe 的监听器。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>combineReducers 把多个 reducer 合并，每次 dispatch 逐个调用并做浅比较决定是否返回原 state；中间件采用函数组合 compose 层层包裹 dispatch。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>三大原则是单一数据源、状态只读靠 dispatch action 修改、纯函数 reducer；reducer 必须无副作用且幂等。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>Redux Toolkit 用 createSlice 与 Immer 实现看似可变实则不可变的写法，configureStore 内置 thunk 与 devtools 中间件。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / ANSWER</div>
+  <h2 class="title reveal">React 设计理念，它的理念是什么？和 Vue 有什么异同？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>React 理念是用声明式 UI 描述 UI 是什么样子，数据驱动视图，组件是纯函数的映射，即 view 等于 f 作用于 state。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>React 走函数式与不可变数据路线，状态变化靠重新执行渲染函数产出新树再 diff；Vue 走响应式路线，用 Object.defineProperty 或 Proxy 劫持数据，依赖收集后精准通知组件更新。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>相同点是都组件化、都有虚拟 DOM、整体单向数据流、都支持声明式渲染。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>差异：</b><p>React 更新粒度偏粗，默认父更新子跟着更新，需 memo 优化；Vue 依赖追踪能自动精准更新；React 用 JSX 表达逻辑更灵活，Vue 用模板易上手且编译期优化空间大。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>React 强调组合优于继承，Vue 强调开箱即用；Vue 的 Suspense、Teleport 等特性逐步向 React 生态理念靠拢。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / 流程</div>
+  <h2 class="title reveal">什么是 React 的事件机制，和普通事件有什么区别？请解释其工作原理。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>React 实现的是合成事件 SyntheticEvent，不是原生 DOM 事件，是对浏览器原生事件的跨浏览器包装。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>React 17 之前把事件委托绑定在 document 上，17 之后改为绑定在根容器 root 上；事件触发时收集冒泡路径上的 Fiber，构造合成事件对象按捕获与冒泡顺序分发。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>合成事件有归一化接口抹平浏览器差异；React 17 后移除了事件池，不再复用事件对象，避免异步访问取不到值。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>区别：</b><p>原生事件直接绑 DOM 节点，React 事件绑在根上做委托；原生事件名小写，React 用驼峰 onClick；阻止默认行为与冒泡要用合成事件的 preventDefault 与 stopPropagation。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>想访问原生事件用 e.nativeEvent；混用原生与合成事件时注意执行顺序，挂在 document 的原生监听晚于根容器的监听。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / 对比</div>
+  <h2 class="title reveal">ReactComponent 和 ReactPureComponent 之间的区别是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都是 class 组件基类，PureComponent 继承自 Component 并额外实现了 shouldComponentUpdate。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>Component 的 setState 默认总会触发重新渲染，除非手动实现 shouldComponentUpdate 返回 false；PureComponent 在该方法中对 props 与 state 做浅比较，相等则跳过渲染。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>浅比较只比较第一层引用，嵌套对象引用不变会被误判为相等导致视图不更新，因此要求数据是 immutable 的。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>适合 props 与 state 结构简单、纯展示型的组件；复杂场景推荐函数组件配合 React.memo 使用。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>React.memo 是函数组件版的 PureComponent，可传第二个参数自定义比较函数；不要 mutate state，否则浅比较失效。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / 对比</div>
+  <h2 class="title reveal">什么是 React 的高阶组件（HOC）？它与普通组件有何不同？请在现代场景下如何使用？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>HOC 是参数为组件、返回值为新组件的函数，本质是设计模式，用于复用组件逻辑即横切关注点。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>常见两种实现，属性代理即包装原组件并透传增强 props，反向继承即继承原组件可访问其 state 与生命周期但侵入性强。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>相比 mixin 不侵入组件内部；相比 render props 更偏组合复用；但会增加组件层级产生 wrapper hell，且 ref 不自动透传需 forwardRef。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>现代 React 中鉴权、埋点、数据获取等横切逻辑优先用自定义 Hook 替代 HOC；HOC 仍适合需要包装渲染结构或条件拦截的场景如权限路由。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>使用 HOC 要透传静态方法可用 hoist-non-react-statics，并设置 displayName 便于 DevTools 调试。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / 流程</div>
+  <h2 class="title reveal">在 React 中，哪些方法或操作会触发组件重新渲染？当一个组件重新渲染时，render 函数内部会发生什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>class 组件中 setState、forceUpdate、props 变化、父组件重渲染会触发更新；函数组件中 useState 的 setter、useReducer 的 dispatch、useContext 的 value 变化、父组件重渲染会触发。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>更新本质是调度一次更新任务，React 重新执行渲染函数产出新的 React 元素树，再进入协调阶段与上次 Fiber 树比较。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>render 阶段是纯的不应有副作用，内部会执行 JSX 即 createElement 调用、计算 props、调用子组件渲染函数，产出新的 element 树。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>render 会被多次调用甚至丢弃，并发模式下可能推测性渲染，因此不能在 render 里做订阅、网络请求或改变外部变量。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>key 变化会导致组件卸载重建而非更新；shouldComponentUpdate 或 React.memo 返回 false 可阻断更新链。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / 流程</div>
+  <h2 class="title reveal">如何避免在 React 中进行不必要的渲染，以提高应用性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>核心是减少无意义的渲染次数与降低单次渲染成本。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>通过阻断更新传播与缓存计算结果，让组件只在真正需要时更新，从而缩短协调与提交阶段耗时。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>class 用 shouldComponentUpdate 或 PureComponent，函数用 React.memo 包裹；useCallback 缓存函数引用、useMemo 缓存计算结果，避免子组件因引用变化而重渲染。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>列表渲染给稳定 key；大组件拆小并状态下沉；拆分 useContext 避免 value 整体变化；避免在 render 中创建新对象或新函数作为 props。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>用 DevTools Profiler 定位真实瓶颈不要过早优化；虚拟化长列表比微调渲染更有效。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">setState 在 React 中的调用原理是什么？调用 setState 后，React 框架内发生了哪些事？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>setState 是 React 更新组件状态的入口，class 组件中继承自 Component.prototype。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>调用后把更新对象放进更新队列，enqueueSetState 把更新挂到对应 Fiber 的 updateQueue 上，调用 scheduleUpdateOnFiber 触发调度。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>React 计算新 state，类组件中通过 Object.assign 浅合并部分 state，标记 Fiber 的 lanes 即优先级，把任务加入调度队列。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>流程：</b><p>调度器根据优先级安排任务，进入 render 阶段执行 render 产出新树并 diff，commit 阶段提交 DOM 更新并执行回调与生命周期。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>setState 支持对象与函数两种参数，函数形式能拿到最新 state 避免批量更新下的闭包陈旧问题。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / 流程</div>
+  <h2 class="title reveal">setState 调用的过程是同步的还是异步的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>结论是视场景而定，不能简单说同步或异步。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>在 React 合成事件与生命周期等受 React 管控的更新中，setState 被批处理表现为异步；在原生事件、setTimeout、Promise 等脱离 React 掌控的上下文中，React 18 之前表现为同步。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>React 18 引入自动批处理，所有更新含 Promise、定时器、原生事件默认都被批处理，统一表现为异步。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>连续多次 setState 不要依赖当前 this.state 计算，要用函数式 setState 即 prev 到新值保证正确性。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>确实需要同步读结果可用 flushSync 强制同步刷新，但会牺牲批处理的收益，应谨慎使用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">React 中 setState 的批量更新具体是如何实现的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>批处理指多个 setState 合并为一次渲染更新，避免中间态多次渲染。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>React 维护执行上下文 executionContext，处于批处理上下文时 setState 不立即渲染而是把 update 入队，上下文结束后统一触发一次更新，reducer 依次处理队列中的 update 得到最终 state。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>React 18 用 Lane 模型与 isBatchingUpdates 标记管理批处理，自动批处理通过把更新统一放入微任务调度实现。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>批处理下对同一 state 多次赋值只有最后一次生效，传函数可基于上一次结果累加，这是计数器的正确写法。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>批处理本质是合并更新加延迟提交，能显著减少渲染次数，是 React 性能优化的基石之一。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / 分层</div>
+  <h2 class="title reveal">React 的生命周期包括哪些阶段？每个阶段都有哪些方法？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>class 组件生命周期分为挂载、更新、卸载三大阶段，另含错误边界阶段。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>挂载：</b><p>constructor 到 render 到 componentDidMount，DOM 已挂载，适合请求与订阅。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>更新：</b><p>shouldComponentUpdate 到 render 到 componentDidUpdate，props 变化还触发 getDerivedStateFromProps，componentWillReceiveProps 已废弃。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>卸载：</b><p>componentWillUnmount 做清理，如取消订阅与清除定时器。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>新生命周期用 getDerivedStateFromProps 与 getSnapshotBeforeUpdate 替代 will 系列，因为 will 系列在异步渲染下可能被调用多次产生安全问题。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / 分层</div>
+  <h2 class="title reveal">在 React 的哪个生命周期阶段可以进行性能优化？这种优化的原理是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>主要优化点是 shouldComponentUpdate，位于更新阶段 render 之前。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>它在 render 前被调用，返回 false 可跳过后续 render 与 commit，阻断整棵子树的更新；PureComponent 就是内置浅比较的 shouldComponentUpdate。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>getSnapshotBeforeUpdate 在提交前读取 DOM 信息，配合 componentDidUpdate 可避免重复布局计算。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>在此比较 this.props 与 nextProps、this.state 与 nextState，只有关键字段变化才返回 true，注意浅比较对嵌套对象的坑。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>函数组件对应方案是 React.memo 加 useMemo/useCallback，思路一致即避免引用变化触发重渲染。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / ANSWER</div>
+  <h2 class="title reveal">什么是 React 的严格模式？它有什么作用？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>StrictMode 是开发期辅助组件，不产生可见 UI，用于暴露潜在问题。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>它故意对部分生命周期与函数双调用，如 constructor、render、useEffect 的挂载清理再挂载，帮助发现不纯的副作用。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>检测过时的字符串 ref、findDOMNode、不安全生命周期、意外副作用如未清理订阅、以及废弃 API。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>仅开发环境生效，生产构建不会重复调用；把副作用写进 useEffect 并返回清理函数以适配双调用。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>React 18 中 StrictMode 还会对 useState 初始化函数与 reducer 双调用，强调渲染必须是纯函数。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / ANSWER</div>
+  <h2 class="title reveal">React 中组件间通信的方式有哪些？各适用于什么场景？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>通信方式随组件关系与距离选择。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>父子：</b><p>父传子用 props，子传父用回调 props 即父传函数子调用。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>兄弟：</b><p>状态提升到共同父组件，由父统一管理再分发。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>跨层级：</b><p>Context API 通过 Provider 与 Consumer 共享全局数据如主题与登录态；更远或复杂用 Redux、Zustand 等状态库。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>ref 配合 useImperativeHandle 可让父调用子方法；事件总线适合松耦合但难追踪，现代更推荐 Context 或状态库。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">React-Router 的实现原理是什么？它是如何在 React 应用中管理路由的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>React-Router 是基于 history 库的前端路由方案，URL 变化时渲染对应组件且不刷新页面。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>BrowserRouter 利用 HTML5 History API 即 pushState、replaceState 与 popstate，HashRouter 利用 hashchange，内部维护 history 对象与 location 状态。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Router 组件通过 Context 向下提供 location 与 history，Route 根据当前 location 匹配 path 成功后渲染 element，Link 底层阻止默认跳转并调用 pushState。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>v6 用 Routes 加 Route element 形式，匹配算法基于 ranking 评分选最佳路由，不再用 v5 的 Switch 与 component。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>路由本质是 URL 与 UI 的映射加订阅变化，理解 history 库与 Context 传递就抓住了核心。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 17 题">
+  <div class="eyebrow reveal">Q17 / ANSWER</div>
+  <h2 class="title reveal">对 Redux 的理解是什么？它主要解决了哪些问题？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Redux 是可预测的状态管理容器，遵循 Flux 架构思想，核心是集中管理应用全局状态。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>问题：</b><p>解决多组件共享状态传递繁琐即 props drilling、状态变更来源混乱难追踪、以及时间旅行调试与可测试性。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>三大原则是单一数据源、state 只读、纯函数 reducer 修改；单向数据流让变化可追溯。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>适合中大型应用、状态复杂且多处共享的场景；简单应用用 Context 加 useReducer 足矣。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>Redux 的价值在可预测性与生态工具，但不是所有项目都需要，避免过度设计。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 18 题">
+  <div class="eyebrow reveal">Q18 / 流程</div>
+  <h2 class="title reveal">Redux 的工作流程及其原理是怎样的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>流程是 view 触发 dispatch action，经 middleware 到 reducer 产出 new state，再通知 view 更新。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>view 触发 action，store.dispatch 把 action 交给经中间件增强的 reducer，reducer 按 action.type 返回新 state，store 保存并通知订阅者，view 通过 subscribe 或 useSelector 感知变化重渲染。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>reducer 是纯函数，接收旧 state 与 action 返回新 state，绝不修改原 state；store 是单一实例。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>react-redux 用 Provider 注入 store，connect 或 useSelector 订阅状态，useDispatch 派发动作。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>action 是描述发生了什么的普通对象且必须带 type 字段，整个流程严格单向保证可追踪。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 19 题">
+  <div class="eyebrow reveal">Q19 / ANSWER</div>
+  <h2 class="title reveal">在 Redux 中，同步请求应如何处理？Redux 中间件是什么？如何编写 Redux 的中间件。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Redux 本身只处理同步更新，副作用即异步请求交给中间件处理。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>中间件提供 action 到达 reducer 前的扩展点，用于日志、异步、埋点；redux-thunk 让 action 可以是函数，在函数里 dispatch；redux-saga 用 generator 处理复杂异步流。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原理：</b><p>中间件采用 store 到 next 到 action 的高阶函数签名，通过 compose 组合，每个中间件可处理 action、调用 next 传递、或拦截。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>编写：</b><p>定义函数接收 store 返回 next 再返回处理 action 的函数，在函数内编写逻辑并调用 next 传递，最后用 applyMiddleware 注册。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>现代推荐 RTK Query 或 createAsyncThunk 处理异步，减少手写中间件与样板代码。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>中间件本质是增强 dispatch，洋葱模型让它在 dispatch 前后都能插入逻辑。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 20 题">
+  <div class="eyebrow reveal">Q20 / 对比</div>
+  <h2 class="title reveal">Redux 状态管理器与全局对象来保存数据有什么不同？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>全局对象只是共享引用，Redux 提供受约束的状态管理机制。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>Redux 中 state 只读，只能通过 dispatch action 经 reducer 修改，变化可追踪可预测；全局对象可被任意代码随意修改，来源不明难调试。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Redux 提供订阅机制，状态变化主动通知视图；全局对象无通知需手动同步。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>Redux 支持时间旅行、中间件、DevTools，全局对象没有这些能力。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>Redux 的不可变更新让引用变化可被浅比较检测，从而精准触发重渲染。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>核心区别是可控的单向数据流对比无序的可变共享，前者换来可维护性与可测试性。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 21 题">
+  <div class="eyebrow reveal">Q21 / 对比</div>
+  <h2 class="title reveal">Redux 与 MobX 有什么区别？如何选择它们？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Redux 是函数式、不可变、集中式状态管理；MobX 是响应式、可变的，基于 observable 与自动依赖追踪。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>Redux 靠 action 加 reducer 显式描述每次变化；MobX 用 observable 包装状态，修改时自动通知订阅者更新，基于 Proxy 或 Object.defineProperty。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Redux 样板代码多但可预测、易调试、生态强大；MobX 写法简洁上手快、细粒度更新，但隐式追踪在大型团队更难把控。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>选择：</b><p>需要严格可追溯、多人协作、复杂业务用 Redux 推荐 RTK；追求开发效率、状态关系简单、小团队用 MobX。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>MobX 遵循任何源自状态且不会再派生更多状态的东西才应是 observable，避免过度响应式。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 22 题">
+  <div class="eyebrow reveal">Q22 / 对比</div>
+  <h2 class="title reveal">Redux 与 Vuex 有何区别？它们共有的设计思想是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都是受 Flux 启发的状态管理库，Vuex 是 Vue 官方，Redux 框架无关。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>区别：</b><p>Vuex 与 Vue 深度集成，state 响应式可直接通过 mutation 修改并自动触发视图更新，Vuex 5 已演进为 Pinia；Redux 强调不可变必须返回新 state。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>区别：</b><p>Vuex 区分 mutation 同步与 action 可异步，Redux 把异步交给中间件；Vuex 用 mapState 辅助函数，Redux 用 useSelector。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>共有：</b><p>单一状态树、集中管理、单向数据流、通过提交变更修改状态、可追踪可调试。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>本质都是把共享状态从组件中抽离并用受控方式更新，理解 Flux 架构就理解了两者。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 23 题">
+  <div class="eyebrow reveal">Q23 / ANSWER</div>
+  <h2 class="title reveal">什么是 React Hooks，为什么 React 团队引入了 Hooks？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Hooks 是 React 16.8 引入的 API，让函数组件拥有状态与副作用等类组件能力。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>Hooks 通过链表结构把状态与组件实例关联，函数组件每次渲染按固定顺序读取对应 hook 节点的状态。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原因：</b><p>类组件中 this 指向复杂、生命周期割裂逻辑，componentDidMount 里混杂多处无关逻辑、逻辑复用靠 HOC 或 render props 导致嵌套地狱。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>Hooks 让相关逻辑聚在一起形成自定义 Hook，复用状态逻辑无需改变组件层级，函数组件更符合 UI 是状态的函数这一理念。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>Hooks 不是对类组件的功能削减，类组件仍受支持，但生态与官方推荐已全面转向 Hooks。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 24 题">
+  <div class="eyebrow reveal">Q24 / 对比</div>
+  <h2 class="title reveal">useState 和类组件的 state 有什么区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都用于存储组件内部状态，但工作模型不同。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>类组件 state 是对象，setState 做浅合并只更新传入字段；useState 的值可为任意类型，setter 直接替换不合并，需手动展开旧对象。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>类组件状态集中在一个 state 对象；useState 可多次调用声明多个独立状态变量，逻辑更内聚。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>useState 的更新函数是异步批处理的，函数式更新 setX prev 到新值能拿到最新值；类组件 setState 也支持函数形式。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>useState 的 setter 引用稳定可安全作为依赖；初始化昂贵值时传函数避免每次渲染重复计算。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>两者底层都走 Fiber 的更新队列机制，useState 本质是 useReducer 的语法糖。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 25 题">
+  <div class="eyebrow reveal">Q25 / ANSWER</div>
+  <h2 class="title reveal">自定义 Hook 是什么，如何创建一个自定义 Hook？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>自定义 Hook 是以 use 开头的函数，内部可调用其他 Hooks，用于复用状态逻辑。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>它本身不引入新机制，只是把一组 Hooks 调用封装成函数，遵循 Hooks 规则即可共享逻辑。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>创建：</b><p>函数名以 use 开头让 React 检查规则；内部组合 useState、useEffect 等；返回需要暴露的状态或方法供组件使用。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>如 useFetch 封装请求状态、useWindowSize 监听窗口尺寸、useDebounce 防抖；每个组件调用得到独立状态互不共享。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>自定义 Hook 解决逻辑复用而非状态共享，后者用 Context；命名必须用 use 前缀否则 lint 规则失效。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 26 题">
+  <div class="eyebrow reveal">Q26 / 对比</div>
+  <h2 class="title reveal">请解释 useCallback 和 useMemo 的区别及其使用场景。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都是缓存结果的 Hooks，区别在于缓存对象不同。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>useMemo 缓存计算结果即一个值，依赖不变时直接返回上次结果避免昂贵计算；useCallback 缓存函数引用，等价于 useMemo 返回函数的函数版。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>场景：</b><p>把函数作为 props 传给已用 React.memo 优化的子组件时用 useCallback 保持引用稳定避免子组件重渲染；把过滤排序后的列表用 useMemo 缓存。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>原理：</b><p>依赖数组变化时重新计算或重建，否则复用缓存，都基于 Fiber 的 memoizedState 链表存储。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>不要滥用，缓存本身有比较成本，只有真正出现性能问题或引用稳定性需求时才用。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>useCallback 主要配合 React.memo 与作为 useEffect 依赖生效，单纯包裹函数意义不大。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 27 题">
+  <div class="eyebrow reveal">Q27 / 对比</div>
+  <h2 class="title reveal">描述 useEffect 与 useLayoutEffect 在 React 中的不同及其使用场景？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都是处理副作用的 Hooks，区别在于执行时机。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>useEffect 在浏览器绘制之后异步执行即 commit 后调度，不阻塞渲染；useLayoutEffect 在 DOM 更新后、浏览器绘制之前同步执行。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>场景：</b><p>useEffect 适合数据请求、订阅、定时器等不需读取布局的副作用；useLayoutEffect 适合读取 DOM 布局并同步修改以避免闪烁的场景，如计算 tooltip 位置、测量元素尺寸后调整。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>原理：</b><p>useLayoutEffect 在 commit 阶段的 mutation 之后 layout 之前同步调用，会阻塞浏览器绘制。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>SSR 中 useLayoutEffect 会警告因服务端无 DOM，优先用 useEffect，只有布局闪烁问题才换。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>两者的清理函数执行时机也不同，useLayoutEffect 的清理在更新前同步执行。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 28 题">
+  <div class="eyebrow reveal">Q28 / ANSWER</div>
+  <h2 class="title reveal">使用 React Hooks 时需要遵守哪些限制和规则？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两条核心规则由 eslint-plugin-react-hooks 强制。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>规则一：</b><p>只在最顶层调用 Hooks，不能在循环、条件、嵌套函数或 catch 中调用，因为 Hooks 依赖固定调用顺序与链表索引对应。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>规则二：</b><p>只在 React 函数组件或自定义 Hook 中调用 Hooks，不能在普通函数、类组件或事件回调中调用。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>原理：</b><p>React 用链表按调用顺序存储 hook 状态，顺序错乱会导致状态错位。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>条件逻辑要放在 Hook 内部而不是用条件包裹 Hook 调用，用 eslint 插件自动检测违规。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>useState、useEffect 的依赖数组要写全否则闭包陈旧，可用 exhaustive-deps 规则检查。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 29 题">
+  <div class="eyebrow reveal">Q29 / ANSWER</div>
+  <h2 class="title reveal">请解释 React 为什么追加 Hook 的形态？Hooks 的原理是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Hook 是一种让函数组件钩入 React 状态与生命周期机制的形态。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>每个函数组件对应一个 Fiber，Fiber 的 memoizedState 是一条 Hook 链表；每次渲染按顺序遍历链表，每个节点保存 state、queue、next 字段；setter 把更新放入 queue 并调度，下次渲染时 reducer 依次计算得到新 state。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>原因：</b><p>类组件有 this、生命周期割裂、逻辑复用难问题；函数组件更贴合 UI 等于 f 作用于 state，Hooks 让状态逻辑可组合可复用更直观。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>Hooks 依赖调用顺序稳定是规则来源；并发渲染下同一组件有 current 与 workInProgress 两棵 Fiber 树，hook 状态通过 alternate 指针复用。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>理解 memoizedState 链表与更新队列是掌握 Hooks 原理的关键。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>useContext 通过读取 context 依赖触发更新，useReducer 是 useState 的更强大版本。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 30 题">
+  <div class="eyebrow reveal">Q30 / ANSWER</div>
+  <h2 class="title reveal">什么是 React Fiber，它如何改善了 React 应用的性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Fiber 是 React 16 引入的新的协调引擎与数据结构，解决旧版递归协调不可中断的问题。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>把渲染工作拆成小单元即 Fiber 节点，用链表结构可随时中断、挂起、恢复与丢弃；配合调度器分配优先级与时间切片，让高优先级更新如用户输入先完成。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>旧版 Stack Reconciler 递归同步执行不可中断，长任务阻塞主线程导致卡顿；Fiber 把递归改为可中断的循环 workLoop。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>Fiber 分两阶段，render 阶段可中断异步，commit 阶段不可中断同步，保证提交一致性。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>Fiber 让 React 具备并发渲染能力，为 Suspense、useTransition 等特性奠定基础。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>Fiber 节点既是工作单元也是链表节点，通过 child、sibling、return 指针遍历树替代递归。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 31 题">
+  <div class="eyebrow reveal">Q31 / ANSWER</div>
+  <h2 class="title reveal">在 React Fiber 中，什么是 Fiber 节点，它如何与传统的 React 虚拟 DOM 元素相比？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Fiber 是协调过程的工作单元与数据结构，虚拟 DOM 元素即 ReactElement 是对 UI 的不可变轻量描述。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>ReactElement 是普通对象由 type、key、props、ref 构成，每次渲染重新创建不可变；Fiber 是可变对象在协调中复用，保存组件状态、副作用标记、优先级等运行时信息。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Fiber 形成链表树通过 child、sibling、return 指针连接；ReactElement 是树形嵌套即 props.children，不能直接遍历。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>一个 ReactElement 通常对应一个 Fiber 节点，由 reconcile 根据 element 创建或复用；Fiber 含 stateNode、effectTag、lanes 等字段。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>理解 Fiber 不是虚拟 DOM 本身，而是虚拟 DOM 的运行时表示加调度单元。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>双缓冲机制下 current 与 workInProgress 两棵 Fiber 树通过 alternate 互指实现增量更新。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 32 题">
+  <div class="eyebrow reveal">Q32 / 对比</div>
+  <h2 class="title reveal">React Fiber 的协调算法（Reconciliation）与之前的版本有何不同？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>协调是根据新 element 更新 Fiber 树的过程，Fiber 架构带来可中断的全新协调方式。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>旧版 Stack Reconciler 用递归遍历，一旦开始必须执行到底不可中断；新版 Fiber Reconciler 用循环加链表遍历，可被高优先级任务打断并复用部分结果。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Fiber 引入 Lane 模型优先级，不同更新有不同紧急程度，调度器可插队。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>Fiber 把工作拆成原子单元 performUnitOfWork，配合时间切片避免长时间占用主线程。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>要点：</b><p>双缓冲 current 与 workInProgress 让新旧树同时存在，渲染在后台进行，提交时一次性切换。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>render 阶段可中断意味着可能被重复执行，因此强调渲染纯函数不能有副作用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 33 题">
+  <div class="eyebrow reveal">Q33 / ANSWER</div>
+  <h2 class="title reveal">什么是虚拟 DOM，以及它如何帮助提升 React 应用的性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>虚拟 DOM 是真实 DOM 的轻量级 JS 对象描述，即用 JS 对象模拟 DOM 结构的编程抽象。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>状态变化时先在新虚拟 DOM 树上计算 diff 找出最小变更集，再批量更新真实 DOM，避免频繁大范围操作 DOM。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>DOM 操作昂贵涉及重排重绘，JS 计算相对廉价；虚拟 DOM 把多次 DOM 操作合并为一次，减少浏览器渲染工作。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>虚拟 DOM 的真正价值在声明式与跨平台，同一套抽象可渲染到 Web、Native、Canvas，而不仅是性能。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>虚拟 DOM 不一定比手写 DOM 快，极端优化场景手写可能更快，但它在多数场景提供性能与可维护性的平衡。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>虚拟 DOM 的性能依赖高效 diff 算法与合适的组件粒度设计。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 34 题">
+  <div class="eyebrow reveal">Q34 / 流程</div>
+  <h2 class="title reveal">React 的 Diff 算法是如何工作的（也称为 Reconciliation 算法）？请解释它是如何比较两个虚拟 DOM 树的。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Diff 是比较新旧虚拟 DOM 即 Fiber 树找出变化部分的算法，即协调的核心。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>采用启发式策略把 O(n 的三次方) 的树编辑距离问题降为 O(n)，只做同层比较不跨层级移动，type 不同则销毁重建子树，用 key 匹配同层子节点。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>比较两棵树根节点，type 与 key 相同才复用 Fiber，否则删除旧节点创建新节点。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>同层子节点用两轮遍历，先处理确定的头部相同节点，再从尾部倒序处理，剩余部分用 key Map 查找复用，避免暴力查找。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>要点：</b><p>diff 结果打上 effectTag 即 Placement、Update、Deletion，收集到 effectList 供 commit 阶段执行。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>不做跨层比较，把节点移动到不同层级会被当作删除加新建代价高，应尽量避免。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 35 题">
+  <div class="eyebrow reveal">Q35 / ANSWER</div>
+  <h2 class="title reveal">React 在处理列表时为什么推荐使用唯一的 key 属性，这与 Diff 算法有什么关系？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>key 是 React 识别同层子节点身份的标识，用于 diff 时判断节点是移动还是新建删除。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>diff 时 React 用旧子节点的 key 建立 Map，遍历新子节点按 key 查找可复用的旧 Fiber，key 稳定能正确匹配实现高效移动复用。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>用数组下标作 key 在列表顺序变化或插入删除时会导致身份错配，引发状态错乱如输入框内容错位与性能下降。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>key 只需在兄弟节点间唯一不必全局唯一，应选业务上稳定且唯一的值如 id。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>避免用随机数作 key，每次渲染都变导致全部重建；列表有稳定 id 时用 id。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>key 变化会让组件卸载重建且 state 重置，在需要强制刷新组件时反而可利用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 36 题">
+  <div class="eyebrow reveal">Q36 / 对比</div>
+  <h2 class="title reveal">React 与 Vue 的 diff 算法在实现上有什么区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>两者都基于同层比较与 key 复用的启发式 diff，但实现细节不同。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>React 从根节点逐层 diff 用 fiber 链表遍历；Vue 2 用双指针从头尾两端向中间比较即双端 diff，Vue 3 引入最长递增子序列 LIS 优化节点移动。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Vue 3 会跳过静态节点，编译期标记 patchFlag 只 diff 动态部分；React 默认全量 diff 子节点，靠开发者用 memo 优化。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>React 采用单指针加 key Map，Vue 采用双端指针加 key Map，Vue 3 的 LIS 让移动次数最少。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>Vue 通过模板编译获得更多优化信息如静态提升与 patchFlag，React 因 JSX 灵活性牺牲部分编译期优化。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>两者本质思想一致即同层比较、key 复用、避免暴力遍历，差异主要在优化策略与编译利用程度。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 37 题">
+  <div class="eyebrow reveal">Q37 / ANSWER</div>
+  <h2 class="title reveal">React 将引入了哪些重要的新特性？简单介绍一下。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>指 React 16 到 18 演进中的关键特性。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>Hooks 在 16.8 让函数组件拥有状态与副作用；Fiber 在 16 带来可中断协调与并发基础。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>并发渲染在 18 可中断可优先级调度，包含 useTransition 与 useDeferredValue。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>自动批处理在 18 让所有更新默认批处理；Suspense 让组件挂起等待异步内容并展示 fallback；Error Boundary 捕获子树渲染错误。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>要点：</b><p>新的根 API createRoot 替代 ReactDOM.render；StrictMode 增强开发期检查；useSyncExternalStore 适配外部数据源。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>React 19 引入 Actions、useOptimistic、Server Components 稳定化，持续强化全栈与并发能力。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 38 题">
+  <div class="eyebrow reveal">Q38 / 对比</div>
+  <h2 class="title reveal">在 React 17 中，事件处理机制经历了哪些变化？特别是与之前版本相比，事件委托的处理有何不同？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>React 17 主要调整了事件委托的挂载目标，为并发特性铺路。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>要点：</b><p>React 17 之前事件委托在 document 上，17 之后改为绑定在 root 容器即 React 渲染的根 DOM 节点上。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>原因是避免多个 React 版本共存时事件互相干扰，一个版本的 stopPropagation 影响不到挂在 document 上的其他版本，也便于微前端多实例隔离。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>原生事件监听执行顺序变化，挂在 root 上的原生事件先于 document 上的原生事件执行。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>要点：</b><p>不再复用事件对象即移除事件池，异步访问 e 不会再取不到值。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>change 事件在 React 17 仍按原生方式在根上委托，onScroll 等不再冒泡的事件保持原生行为。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 39 题">
+  <div class="eyebrow reveal">Q39 / ANSWER</div>
+  <h2 class="title reveal">React 18 引入了自动批处理，请解释什么是批处理，以及自动批处理如何改变了 React 应用的性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>批处理是把多个状态更新合并到一次渲染中统一处理，避免中间态多次渲染。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>React 18 之前仅在合成事件与生命周期中自动批处理，Promise、setTimeout、原生事件中的更新不批处理即同步刷新，18 后通过 createRoot 默认对所有更新自动批处理。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>自动批处理让同一事件循环内的多次 setState 只触发一次渲染与提交，减少渲染次数。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>实战：</b><p>升级 createRoot 后默认生效，需要同步刷新如测量 DOM 时用 flushSync 退出批处理。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>加分点：</b><p>批处理减少渲染成本但改变了更新时序，依赖 setState 后立即读 DOM 的代码需调整，用 useEffect 或 flushSync。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 40 题">
+  <div class="eyebrow reveal">Q40 / 流程</div>
+  <h2 class="title reveal">React 18 引入了新的协调器（Concurrent Mode），请从源码角度解释 Concurrent Mode 的工作原理是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>并发渲染是 React 18 的核心，指渲染可被中断、挂起、恢复与按优先级调度的能力，使应用保持响应。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>基于 Fiber 的可中断架构与 Scheduler 时间切片，render 阶段以 workLoop 循环执行，每个单元执行后检查 shouldYield 即是否超时或高优先级任务插队，让出主线程。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>要点：</b><p>Lane 模型用 31 位二进制 lane 表达优先级，高优先级更新可打断低优先级渲染并重来，useTransition 把更新标记为低优先级过渡。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>要点：</b><p>双缓冲下渲染在 workInProgress 树后台进行，中断不会破坏当前 UI 即 current 树，只有渲染完成才 commit。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>要点：</b><p>Suspense 让组件在等待异步数据时挂起并渲染 fallback，数据就绪后恢复渲染，不阻塞其他更新。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>createRoot 是启用并发的入口，并发渲染要求渲染纯函数因为可能重复执行，这是 Hooks 规则与 StrictMode 双调用的根源。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 进阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">一、React18相关面试题　|　共 40 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

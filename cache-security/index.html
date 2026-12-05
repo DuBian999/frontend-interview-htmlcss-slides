@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>一、浏览器缓存Web安全 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 03</div>
+  <div class="big reveal">浏览器缓存Web安全</div>
+  <div class="sub reveal">高阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 16 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 16 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>描述浏览器缓存的工作原理。</b><span>5 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>HTTP 头中的哪些字段与缓存策略有关？它们各自如何工作？</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>解释 Cache-Control、Expires、Last-Modified、E</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>什么是强缓存和协商缓存？它们之间有何区别？</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>如何设置资源的缓存策略来优化网页加载性能？</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>浏览器缓存如何影响 HTTP 请求？不同的缓存策略会如何改变请求响应？</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>如何使用浏览器的开发者工具来分析和调试缓存行为？</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>描述浏览器如何处理强缓存和协商缓存的决策过程。</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>其他缓存相关的问题。</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>什么是跨站脚本攻击（XSS）？如何防止 XSS 攻击？</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>解释跨站请求伪造（CSRF）攻击及其防御机制。</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>什么是 SQL 注入攻击？尽管主要是后端的问题，前端开发者如何帮助防御？</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>HTTPS 如何保证 Web 通信的安全性？</b><span>6 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>解释同源策略（SOP）及其对 Web 安全的意义。</b><span>6 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>描述前端加密的应用场景和限制。</b><span>6 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>如何在前端实现安全的认证和授权机制？</b><span>6 个要点</span></span><span class="p num">17</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / 流程</div>
+  <h2 class="title reveal">描述浏览器缓存的工作原理。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心结论：</b><p>浏览器缓存是把已请求的资源按策略保存在本地，下次命中直接读取，从而减少网络往返、降低源站压力并加快页面呈现。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>工作流程：</b><p>首次请求本地无副本，服务器返回资源并附带缓存头；浏览器据响应头把副本写入内存或磁盘缓存；再次访问先查本地，命中且未过期就直接复用副本。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>缓存层次：</b><p>按读取速度分为 Memory Cache 内存缓存（最快但随标签页关闭失效）和 Disk Cache 磁盘缓存（持久但读取较慢），此外还有 Service Worker 缓存与 Push Cache 等更细粒度层。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>关键判定：</b><p>先用 Cache-Control 与 Expires 判断强缓存是否新鲜，新鲜则零请求直接用；过期后再通过 ETag 与 Last-Modified 走协商缓存向服务器确认。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>实战：</b><p>静态资源用长缓存加内容哈希文件名，HTML 入口用 no-cache 保证及时更新，避免因缓存污染导致灰度发布或回滚时用户看到旧版本。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / 流程</div>
+  <h2 class="title reveal">HTTP 头中的哪些字段与缓存策略有关？它们各自如何工作？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>总体分类：</b><p>缓存相关响应头分为强缓存字段与协商缓存字段两类，前者由客户端自行判定是否可用，后者需要与服务器确认资源是否变更。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>强缓存字段：</b><p>Cache-Control 优先级最高，常见指令有 max-age、no-cache、no-store、private、public、s-maxage；Expires 给出绝对过期时间，受本地时钟影响。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>协商缓存字段：</b><p>Last-Modified 配合请求头 If-Modified-Since 使用，ETag 配合 If-None-Match 使用，服务器比对后未变更则返回 304。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>辅助字段：</b><p>Vary 决定按哪些请求头区分缓存副本，Age 表示响应在代理节点已存活的秒数，Pragma 用于兼容老的 HTTP1.0 客户端。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>决策优先级：</b><p>Cache-Control 高于 Expires，协商字段在其之后生效；一旦存在 no-store，则任何中间节点与浏览器都不得存储副本。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>Vary 设置不当会让 CDN 缓存键膨胀、命中率骤降；CDN 场景要特别关注 s-maxage 与 private 的区别，避免用户私有数据被共享缓存。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / ANSWER</div>
+  <h2 class="title reveal">解释 Cache-Control、Expires、Last-Modified、ETag 等 HTTP 头字段如何影响浏览器缓存行为？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>Cache-Control：</b><p>通过 max-age 指定保鲜秒数；no-cache 并非不缓存而是每次需先协商；no-store 才是真正禁止存储；must-revalidate 表示过期后必须向源站校验。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>Expires：</b><p>给出绝对过期时间点，缺点是客户端与服务器时钟不一致会造成误判，HTTP1.1 之后一般由 max-age 取代，两者并存时以 Cache-Control 为准。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>Last-Modified：</b><p>记录资源最后修改时间，精度到秒；二次请求带 If-Modified-Since，服务器比对未变返回 304，优点是计算成本低。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>ETag：</b><p>是资源唯一标识（内容哈希或版本号），二次请求带 If-None-Match，比对更精确，能解决一秒内多次修改与秒级精度不足的问题。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>对比取舍：</b><p>ETag 精确但服务端生成有成本，Last-Modified 轻量但精度有限；强 ETag 要求字节完全一致，弱 ETag 以前缀 W 开头表示语义等价。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>分布式多机部署若不统一 ETag 生成规则（例如用修改时间加文件大小），不同机器算出的 ETag 不一致，会导致 304 频繁失效、回源量激增。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / 对比</div>
+  <h2 class="title reveal">什么是强缓存和协商缓存？它们之间有何区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>强缓存定义：</b><p>浏览器直接查本地缓存并按过期时间决定是否使用，全程不向服务器发请求，命中时呈现 200 状态（来自内存或磁盘缓存）。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>协商缓存定义：</b><p>浏览器向服务器发条件请求，由服务器判断资源是否变更；未变更返回 304 并复用本地副本，已变更则返回 200 与新内容。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心区别：</b><p>强缓存是零网络请求，协商缓存有一次往返但只传头部不传响应体；前者由 max-age 与 Expires 控制，后者由 ETag 与 Last-Modified 控制。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>状态表现：</b><p>在开发者工具 Network 面板中，强缓存显示 200 from disk cache 或 from memory cache，协商缓存显示 304 Not Modified。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>配合关系：</b><p>强缓存优先判定，未命中或已过期才降级到协商缓存，两者构成一条完整的缓存链路，而不是二选一的关系。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>取舍本质是新鲜度与性能的平衡：入口 HTML 用协商缓存保证及时更新，带内容哈希的静态资源用长强缓存换取极致性能。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / 流程</div>
+  <h2 class="title reveal">如何设置资源的缓存策略来优化网页加载性能？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>静态资源：</b><p>对带内容哈希的 JS 与 CSS 设置很长的 max-age 并加 immutable，文件名变化即自动穿透缓存，实现事实上的永不过期。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>HTML 入口：</b><p>设置 Cache-Control 为 no-cache，保证每次都做协商校验，使新版本资源引用能及时生效，避免被长期强缓存锁死。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>图片字体：</b><p>这类不常变化的资源设置较长的 max-age，更新时通过改哈希文件名或带版本号的参数来失效，兼顾性能与可控性。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>接口数据：</b><p>按业务特性设置，动态接口通常用 no-cache 或 no-store，个性化数据要标 private，避免被 CDN 或共享代理缓存。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>CDN 配合：</b><p>静态资源设置 public 与 s-maxage 让边缘节点长缓存，配合缓存预热与刷新机制，把回源流量压到最低。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>还可叠加 Service Worker 预缓存关键资源与 HTTP2 多路复用；核心原则是让可缓存资源尽量长缓存、让易变资源可控更新。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / 对比</div>
+  <h2 class="title reveal">浏览器缓存如何影响 HTTP 请求？不同的缓存策略会如何改变请求响应？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>无缓存：</b><p>每次都发完整请求，服务器返回 200 和完整响应体，网络流量与延迟都最大，源站压力也最高。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>强缓存命中：</b><p>完全不发网络请求，直接从内存或磁盘读取，零流量零延迟，Network 面板显示 from cache。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>协商缓存命中：</b><p>发出带条件头的请求，服务器返回 304 空响应体，浏览器用本地副本渲染，省去响应体传输但仍有一次往返开销。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>缓存失效：</b><p>设置 no-store 或带 Set-Cookie 等情况会导致不存储；max-age 到期后则按协商流程重新校验。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>强制刷新：</b><p>用户按 Ctrl 加 F5 硬刷新时，请求会自动带 no-cache 相关头，绕过强缓存强制向服务器校验资源。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>理解这些状态有助于排查「发布后用户仍是旧版」「刷新才生效」等线上问题，先判断是响应头配置问题还是 CDN 缓存未刷新。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">如何使用浏览器的开发者工具来分析和调试缓存行为？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>Network 面板：</b><p>重点看 Status 与 Size 两列，from memory cache 或 from disk cache 表示强缓存命中，304 表示协商缓存命中。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>关键字段：</b><p>查看响应头 Cache-Control、ETag、Last-Modified、Age，以及请求头 If-None-Match、If-Modified-Since，据此判断走的是哪条缓存路径。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>Disable cache：</b><p>勾选 Network 面板的禁用缓存选项后，浏览器会绕过所有缓存，用于对比验证缓存是否真的生效。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>不同刷新方式：</b><p>普通刷新会重新验证资源，硬刷新会绕过缓存，观察两种刷新下请求头的差异，可以直观理解缓存指令的作用。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>Application 面板：</b><p>在 Storage 下查看 Cache Storage 与 Service Worker 缓存，逐项检查被预缓存的资源及其版本。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>排查顺序应为：先确认响应头是否符合预期，再判断是源站配置问题还是 CDN 节点缓存问题，必要时用命令行带 -I 参数直接看源头响应头。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / 流程</div>
+  <h2 class="title reveal">描述浏览器如何处理强缓存和协商缓存的决策过程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>第一步查缓存：</b><p>发起请求前，浏览器先在本地缓存中查找是否存在该 URL 对应的资源副本。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>第二步判新鲜：</b><p>若有副本，读取 Cache-Control 的 max-age 或 Expires 与当前时间比较，未过期即命中强缓存，直接使用不再请求。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>第三步降级协商：</b><p>若副本已过期且响应带 ETag 或 Last-Modified，浏览器带上 If-None-Match 或 If-Modified-Since 发出条件请求。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>第四步服务端判定：</b><p>服务器判断资源未变则返回 304，浏览器续期并使用本地副本；资源已变则返回 200 与新内容，浏览器替换旧副本。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>兜底情况：</b><p>若本地无副本、无协商字段或请求被强制绕过缓存，则走完整的普通请求流程，接收 200 响应。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>缓存命中率关键在于 max-age 设置是否合理，同时要理清 no-cache、no-store、must-revalidate 等指令对整条链路的影响。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">其他缓存相关的问题。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>CDN 缓存：</b><p>边缘节点缓存静态资源，需关注缓存命中率、缓存键设计、预热与刷新策略，避免缓存击穿瞬间产生回源风暴。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>穿透与雪崩：</b><p>穿透指大量请求不存在的数据击穿缓存直达源站，雪崩指大量缓存同时失效，需通过布隆过滤器、空值缓存、随机过期时间与多级缓存应对。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>缓存一致性：</b><p>数据更新后如何让浏览器与 CDN 缓存同步，常用版本号文件名、主动刷新接口与灰度发布来降低影响面。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>Service Worker：</b><p>可离线缓存页面与接口，实现离线可用与精细控制，但会显著增加缓存失效与版本管理的复杂度。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>隐私与安全：</b><p>共享代理缓存可能泄露用户私有数据，含用户信息的响应必须标记 private 或 no-store。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>面试可延伸到 HTTP2 服务端推送、DNS 缓存与 dns-prefetch 对首屏的影响，体现对整条链路缓存体系的理解。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / ANSWER</div>
+  <h2 class="title reveal">什么是跨站脚本攻击（XSS）？如何防止 XSS 攻击？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>跨站脚本攻击指攻击者把恶意脚本注入页面并在其他用户浏览器中执行，从而窃取 Cookie、令牌或冒充用户执行操作。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>三种类型：</b><p>存储型把脚本写入数据库危害最广，反射型通过诱导点击带恶意参数的链接触发，DOM 型由前端 JS 不安全处理输入导致。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心防御：</b><p>对输出做与上下文相关的转义，HTML、属性、JS、URL 各场景规则不同，绝不把不可信数据直接插入页面。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>输入侧：</b><p>富文本用白名单过滤（如 DOMPurify）而非黑名单；敏感 Cookie 设置 HttpOnly 阻断脚本读取；配合输入长度与格式校验。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>浏览器侧：</b><p>部署 CSP 内容安全策略限制可执行脚本的来源与行为，与输入输出双层防护叠加，形成纵深防御。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>现代框架默认转义只是基础而非万能，v-html、dangerouslySetInnerHTML、innerHTML 是高危入口，代码审查必须重点盯防。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">解释跨站请求伪造（CSRF）攻击及其防御机制。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>跨站请求伪造指攻击者诱导已登录用户在不知情的情况下向目标站发请求，利用浏览器自动携带 Cookie 的特性冒充用户执行敏感操作。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>成立条件：</b><p>用户处于登录态且 Cookie 被自动带上、请求参数可被预测、服务端仅凭 Cookie 判定身份，三者共同构成 CSRF 的攻击前提。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>防御一令牌：</b><p>服务端下发随机且不可预测的 CSRF Token，请求时携带并校验，攻击者无法猜测该令牌从而无法伪造请求。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>防御二 SameSite：</b><p>把 Cookie 的 SameSite 设为 Strict 或 Lax，可阻止跨站请求携带 Cookie，是当前最简便高效的手段。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>其他手段：</b><p>校验 Origin 与 Referer 头，敏感操作做二次验证（短信或密码），并避免用 GET 请求执行写操作。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>Token 要绑定用户会话并定期更新；前后端分离场景把 Token 放请求头而非 Cookie，配合 CORS 白名单与 SameSite 组合防御效果更好。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / ANSWER</div>
+  <h2 class="title reveal">什么是 SQL 注入攻击？尽管主要是后端的问题，前端开发者如何帮助防御？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>SQL 注入指攻击者在输入中拼接恶意 SQL 片段，若后端直接拼接执行，可绕过鉴权、拖取数据甚至删表。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>后端根治：</b><p>使用参数化查询与预编译语句，让用户输入只作为数据参与而不改变 SQL 语义，这是最根本的防御手段。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>前端职责一：</b><p>对用户输入做基本校验与长度限制，提交前做类型与格式约束，减少畸形或危险输入到达服务端。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>前端职责二：</b><p>绝不信任客户端校验，服务端必须做同样的校验；前端校验只是体验层，不能当作安全边界。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>前端职责三：</b><p>错误提示不回显数据库细节，不把完整错误栈展示给用户，避免泄露表结构与字段信息。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>前端可统一封装请求、限制危险字符并对异常做脱敏上报，但要牢记安全边界在服务端，前端只是纵深防御中的一环。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / ANSWER</div>
+  <h2 class="title reveal">HTTPS 如何保证 Web 通信的安全性？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心机制：</b><p>HTTPS 等于 HTTP 加 TLS，通过 TLS 握手实现身份认证、密钥协商与数据加密，保证机密性、完整性与身份可信。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>身份认证：</b><p>服务器下发由可信 CA 签发的证书，客户端校验证书链与域名有效性，防止中间人冒充站点。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>密钥协商：</b><p>用非对称加密（如 ECDHE）安全协商出对称密钥，再用对称加密（如 AES 加 GCM 模式）传输数据，兼顾安全与性能。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>完整性保护：</b><p>用消息认证码校验数据未被篡改，配合序列号机制防止重放攻击。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>握手要点：</b><p>握手包含版本与密码套件协商、证书验证、密钥交换与 Finished 确认；TLS1.3 已优化到一到两个往返即可完成。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>部署时开启 HSTS 强制跳转 HTTPS，保证证书链完整、开启 OCSP Stapling、禁用老旧 TLS 版本与弱套件；页面出现混合内容会被浏览器拦截。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / ANSWER</div>
+  <h2 class="title reveal">解释同源策略（SOP）及其对 Web 安全的意义。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>同源指协议、域名、端口三者完全相同；不同源之间默认不能读取对方 DOM、Cookie、LocalStorage，也不能用 Ajax 读取响应。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>意义：</b><p>同源策略隔离不同来源的文档与数据，是浏览器安全的基石，防止恶意站点读取用户的隐私数据。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>限制范围：</b><p>跨源读 DOM、读 Cookie 与存储、读 Ajax 响应受限制；而跨源写操作如表单提交、图片与脚本加载默认是允许的。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>跨域方案：</b><p>CORS 通过服务端响应头 Access-Control-Allow-Origin 授权跨源读取；JSONP 利用 script 标签绕过限制但只支持 GET 且有安全风险。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>补充手段：</b><p>postMessage 用于窗口间安全通信，document.domain 适用于同主域下的子域场景。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>同源策略与 CORS 常被混淆，要强调 CORS 本质是服务端授权机制而非绕过 SOP，跨域权限的最终决定权永远在服务端。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / ANSWER</div>
+  <h2 class="title reveal">描述前端加密的应用场景和限制。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>应用场景：</b><p>对敏感字段（密码、身份证、支付信息）在提交前加密，与 HTTPS 叠加形成纵深防御；也用于脱敏展示与本地数据保护。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>常见做法：</b><p>优先使用浏览器原生 Web Crypto API 做 AES 对称加密、RSA 或 ECC 非对称加密与哈希，避免自己实现加密算法。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心限制一：</b><p>前端代码对用户完全可见，密钥必然暴露在客户端，无法真正保密，绝不能把密钥写死在前端当作安全手段。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>核心限制二：</b><p>前端加密不能替代 HTTPS，传输层安全必须由 TLS 保证；前端加密主要服务于特定合规或防重放场景。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>常见误区：</b><p>单纯做 MD5 加盐前端哈希仍可能被直接重放，应结合服务端随机挑战值、时间戳与防重放机制才有意义。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>密码传输可用服务端公钥加密或更稳妥地依赖 HTTPS 加服务端强哈希存储；核心原则是前端加密只是辅助，信任根永远在服务端。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">如何在前端实现安全的认证和授权机制？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>概念区分：</b><p>认证解决「你是谁」即登录验明身份，授权解决「你能做什么」即权限与角色判定，二者不可混为一谈。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>Token 方案：</b><p>登录成功后服务端签发 JWT，前端在请求头携带；Access Token 设短时效，Refresh Token 长效且放 HttpOnly Cookie 中。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>存储取舍：</b><p>localStorage 易被 XSS 窃取；Cookie 加 HttpOnly 与 Secure 与 SameSite 能挡脚本读取但要防 CSRF，认证必须与 CSRF 防御组合使用。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>授权落地：</b><p>前端按角色控制路由与按钮展示，但前端权限控制只是体验优化，服务端必须对每个接口做真正的权限校验。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>进阶要点：</b><p>用 Refresh Token 实现无感续期，退出登录要让令牌失效（服务端黑名单或令牌版本号），防范令牌劫持与重放。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>敏感操作做二次校验，登录态异常统一拦截跳转登录，令牌不明文写入日志；面试要强调零信任——前端一切信息不可信，服务端才是权威。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 高阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">一、浏览器缓存Web安全　|　共 16 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

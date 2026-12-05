@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>五、手写代码实现题目 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 02</div>
+  <div class="big reveal">手写代码实现题目</div>
+  <div class="sub reveal">进阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 13 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 13 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>手写 new 操作符的代码实现</b><span>6 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>手写 call 函数的代码实现</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>手写 apply 函数的代码实现</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>手写 bind 函数的代码实现</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>手写简易版 Promise 的代码实现</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>手写防抖函数（debounce）的代码实现</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>手写节流函数（throttle）的代码实现</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>手写 Vue 响应式原理的代码实现</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>手写深浅拷贝函数的代码实现</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>手写继承函数的代码实现</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>手写事件总线（EventBus）的代码实现</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>手写数组扁平化（flatten）的代码实现</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>其他手写代码补充</b><span>6 个要点</span></span><span class="p num">14</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / ANSWER</div>
+  <h2 class="title reveal">手写 new 操作符的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>new 运算符做四件事，创建空对象、绑定原型、以该对象为 this 执行构造函数、根据返回值决定最终结果。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>建对象：</b><p>先创建一个全新的空对象，用一个局部变量指向它，作为后面所有操作的基础。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>链原型：</b><p>把这个对象的内部原型指向构造函数的 prototype 对象，让实例能够访问原型上的方法。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>执行：</b><p>以该对象作为 this 调用构造函数并传入其余参数，让构造函数给它挂上自有属性。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>返回值：</b><p>若构造函数返回的是对象或函数就返回该返回值，否则返回新建的对象，返回 null 时同样要返回新对象。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>构造函数用箭头函数写会因没有 this 和 prototype 而报错，实现时还要考虑参数透传与 new.target 的语义。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / ANSWER</div>
+  <h2 class="title reveal">手写 call 函数的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>call 的核心是临时把函数挂到目标对象上执行，再清理这个临时属性，借此改变 this 指向。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>上下文：</b><p>先确定上下文对象，传入空值或非对象时要替换为全局对象，严格模式下则保持为 undefined。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>临时挂载：</b><p>用 Symbol 或随机字符串作为属性名，把当前函数挂到上下文对象上，避免覆盖已有属性。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>执行：</b><p>调用上下文对象上的这个方法并传入第二位开始的各个参数，得到执行结果。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>清理：</b><p>删除刚挂上去的临时属性，确保不污染目标对象，最后返回结果。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>要用 this 拿到被调函数本身，参数用剩余参数收集后再展开透传，另外 call 改变 this 后函数不能作为构造器使用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / ANSWER</div>
+  <h2 class="title reveal">手写 apply 函数的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>apply 与 call 思路完全一致，唯一区别是参数以数组或类数组形式一次性传入。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>上下文：</b><p>同样处理上下文为空或非对象的情况，回退到全局对象，严格模式下保持 undefined。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>临时挂载：</b><p>在上下文对象上挂一个临时属性指向当前函数，属性名要保证唯一以防与已有键冲突。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>执行：</b><p>调用这个临时函数并把参数数组展开传入，拿到执行结果。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>清理返回：</b><p>删除临时属性后再返回结果，保证目标对象结构与调用前一致。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>要校验第二个参数是数组或类数组，类数组需按 length 逐个取值；call 逐个传参、apply 传数组，二者本质相同。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / ANSWER</div>
+  <h2 class="title reveal">手写 bind 函数的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>bind 返回一个永久绑定 this 的新函数，支持预设参数，同时还要保留原型链关系。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>校验：</b><p>先判断调用者是不是函数，不是则抛出类型错误，避免后续调用失败。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>收集：</b><p>用闭包保存目标 this 以及调用 bind 时传入的预设参数。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>返回函数：</b><p>返回一个新函数，调用时把预设参数与实际调用参数拼接后用 apply 调用原函数。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>原型桥接：</b><p>用一个中间函数连接原型，让返回函数的原型指向原函数原型，保证实例能用 instanceof 正确判断。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>bind 返回的函数被 new 调用时 this 应指向新实例而非绑定的值，需要判断调用方式，否则会被永久绑定覆盖。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / ANSWER</div>
+  <h2 class="title reveal">手写简易版 Promise 的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>简易版要实现状态机、异步队列与链式调用三件事，状态只能从待定转变为成功或失败一次。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>结构：</b><p>构造函数接收执行器，内部维护状态、结果值、成功回调队列与失败回调队列四个部分。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>执行：</b><p>立即同步执行执行器，传入 resolve 与 reject 两个函数，调用时修改状态并保存结果。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>状态保护：</b><p>只有状态仍为待定时才允许变更，变更后再次调用直接忽略，保证结果不可逆。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>then 方法：</b><p>返回一个新的 Promise，已是终态就放入微任务执行回调，仍是待定态就把回调入队等待。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>回调的返回值决定新 Promise 的状态，返回普通值则成功、返回 Promise 要等待展开、抛错转为失败，还要防止返回自身造成循环引用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / ANSWER</div>
+  <h2 class="title reveal">手写防抖函数（debounce）的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>防抖是每次触发都重置定时器，只有停止触发满一段时间后才真正执行一次。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>核心思路：</b><p>用闭包保存定时器标识，每次调用先清除上一次的定时器，再重新设定一个新的定时器。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>上下文：</b><p>在定时器回调里用 apply 或 call 把 this 和参数透传给原函数，因为回调执行时 this 已经丢失。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>参数处理：</b><p>用闭包捕获本次调用的参数，可借助剩余参数收集后再展开传入。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>变体：</b><p>可增加立即执行选项，让首次触发马上执行、冷却期内不再响应，适合按钮防重复提交。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>可挂一个取消方法清除定时器；典型场景是搜索联想与窗口缩放，缺点是持续触发会无限延后执行。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">手写节流函数（throttle）的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>节流保证函数在固定时间窗口内最多执行一次，与防抖的关键区别是它不会无限延后。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>时间戳版：</b><p>记录上次执行时间，每次触发用当前时间减去它，超过间隔就执行并更新时间戳，适合首次立即执行。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>定时器版：</b><p>没有定时器时才设定时器，在回调中执行函数并清空标识，适合最后一次也执行。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>上下文：</b><p>两种方案都要在真正执行时用 apply 修正 this 并透传本次调用参数。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>场景对比：</b><p>滚动加载与鼠标移动用节流，输入搜索用防抖，前者均匀执行、后者停止后才执行。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>可结合时间戳与定时器实现首尾都执行的加强版，取消方法要同时清理定时器标识，避免残留回调。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / ANSWER</div>
+  <h2 class="title reveal">手写 Vue 响应式原理的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>Vue 2 用属性劫持监听读写，Vue 3 用代理对象拦截整个对象，核心都是依赖收集与派发更新。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>劫持：</b><p>遍历对象每个属性并重写读写逻辑，读取时收集依赖，赋值时触发通知。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>依赖收集：</b><p>用一个全局变量记录当前正在求值的副作用函数，属性被读取时把该副作用存入对应的依赖集合。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>派发更新：</b><p>属性变化时遍历依赖集合逐个执行副作用函数，实现视图与数据的自动同步。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>局限：</b><p>属性劫持方案无法监听属性新增删除与数组下标赋值，需要靠特殊改写的方法处理数组变更。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>代理方案可拦截整个对象与数组并懒处理嵌套对象，注意用弱映射缓存避免重复代理与内存泄漏。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">手写深浅拷贝函数的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>浅拷贝只复制第一层属性，深拷贝递归复制所有层级，让新旧对象的数据完全隔离。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>浅拷贝：</b><p>可用展开语法或 Object.assign 实现，也可循环把自有可枚举属性逐个赋值到新对象。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>深拷贝：</b><p>判断当前值是否为对象，基本类型直接返回，对象或数组则创建新容器后对每个成员递归拷贝。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>循环引用：</b><p>用 Map 或 WeakMap 记录已拷贝过的对象，遇到已存在的引用直接返回缓存结果，防止无限递归。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>类型细节：</b><p>日期要复制时间值，正则要复制模式与标志，函数通常原样返回，符号键与不可枚举属性按需处理。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>序列化方案虽简单却会丢掉函数、undefined 与符号键，也无法处理循环引用和原型链，面试应主动指出局限。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / ANSWER</div>
+  <h2 class="title reveal">手写继承函数的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>JS 继承要让子实例拥有父实例属性，同时让子原型链指向父原型以复用方法。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原型链继承：</b><p>把子构造函数的原型指向父实例，缺点是引用类型属性被所有实例共享，且无法向父构造传参。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>构造函数继承：</b><p>在子构造函数中用 call 或 apply 调用父构造，解决属性共享与传参，但父原型上的方法无法复用。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>组合继承：</b><p>属性用构造函数继承、方法用原型链继承，兼顾两者，缺点是父构造函数被调用了两次。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>寄生组合：</b><p>用中间对象桥接原型，继承父原型后修正 constructor 指向，只调用一次父构造，是最优方案。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>class 的 extends 本质是寄生组合继承的语法糖，底层依然通过原型链与 super 调用完成。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">手写事件总线（EventBus）的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>事件总线是发布订阅中心，用映射表把事件名与回调列表关联起来，实现组件间解耦通信。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>结构：</b><p>用普通对象或 Map 作为事件中心，键是事件名，值是存放回调函数的数组。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>订阅：</b><p>订阅方法接收事件名与回调，事件不存在时先建空数组，再把回调推入对应列表。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>发布：</b><p>发布方法接收事件名与参数，取出回调数组逐个调用，并用 apply 把参数透传出去。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>取消：</b><p>取消订阅时从数组中找到对应回调并移除，一次性订阅则包装成执行一次后自动取消。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>遍历时删除元素可能跳过回调，可先复制数组再遍历；组件卸载时必须解绑，否则会造成内存泄漏。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / ANSWER</div>
+  <h2 class="title reveal">手写数组扁平化（flatten）的代码实现</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>扁平化是把嵌套数组展开成一维数组，核心是遍历并对数组类型的元素继续展开。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>递归版：</b><p>遍历每一项，若当前项是数组就递归展开它，否则把该项加入结果数组。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>控制层级：</b><p>增加深度参数，深度大于零时继续递归，否则原样保留嵌套结构。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>迭代版：</b><p>用栈存储待处理元素，循环取出栈顶，是数组就展开后重新入栈，否则放进结果，避免深递归导致栈溢出。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>内置方案：</b><p>数组自带的扁平方法可直接实现，参数控制深度，传无穷大可完全展开，还能选择过滤空项。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>内置方法会跳过空位，手写时要明确稀疏数组如何处理；用归约加拼接写法简洁但同样有递归深度风险。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / ANSWER</div>
+  <h2 class="title reveal">其他手写代码补充</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>高频补充题集中在柯里化、深比较、数组去重、instanceof 与原型创建这些基础能力上。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>柯里化：</b><p>把多参数函数转成逐步接收参数的函数，用闭包收集参数，累计数量足够时才执行原函数。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>数组去重：</b><p>基本类型可用集合利用值相等去重，对象数组则按指定键或自定义比较函数判断重复。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>instanceof：</b><p>沿对象的原型链逐层向上查找，与构造函数的原型比较，到达链尾仍未匹配则返回否定。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>原型创建：</b><p>创建一个空对象并把它的原型指向给定对象，可实现简单原型继承而无需调用构造函数。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>这类题考察原型、闭包、递归与内置 API 行为的掌握，先讲清边界条件再描述实现步骤更容易拿分。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 进阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">五、手写代码实现题目　|　共 13 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

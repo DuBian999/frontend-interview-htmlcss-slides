@@ -140,6 +140,9 @@ strong,.hl{color:var(--accent);font-weight:700}
 .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:20}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .3s}
 .dots i.on{background:var(--accent);height:20px;border-radius:3px}
+.backhome{position:fixed;left:20px;bottom:20px;z-index:20}
+.backhome a{color:var(--muted);font-size:13px;text-decoration:none;letter-spacing:.05em;transition:color .25s}
+.backhome a:hover{color:var(--accent)}
 
 /* ============ 入场动效 ============ */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}

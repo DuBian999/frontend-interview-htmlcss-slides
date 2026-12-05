@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>二、Node-服务器-数据库 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 03</div>
+  <div class="big reveal">Node-服务器-数据库</div>
+  <div class="sub reveal">高阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 17 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 17 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>什么是 Node.js？它是如何工作的？</b><span>6 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>Node.js 中的全局对象有哪些？举例说明它们的用途。</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>解释 Node.js 的事件循环机制，它如何处理异步操作？</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>解释 Node.js 中的非阻塞 I/O 模型。</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>如何在 Node.js 中实现模块化？require 和 exports 是如何</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>从源码级别解释 Node.js 的模块加载机制。</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>什么是中间件（middleware）？在 Express、Koa 中如何使用中间</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>Express、Koa 的源码是如何实现和工作的？</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>什么是数据库？为什么需要数据库存储？</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>常见的数据库有哪些？什么是关系型数据库和非关系型数据库？它们有什么区别？</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>MySQL 的存储引擎有哪些？InnoDB 与 MyISAM 的区别是什么？</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>MySQL 中有哪些常见的操作？</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>什么是事务？MySQL 中如何管理事务？</b><span>6 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>什么是索引？MySQL 中有哪些类型的索引？</b><span>6 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>MySQL 如何执行查询优化？</b><span>6 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>解释 SQL 注入攻击以及如何防止？</b><span>6 个要点</span></span><span class="p num">17</span></div><div class="toc-item" data-goto="18"><span class="n num">17</span><span class="t"><b>什么是服务端渲染（SSR）？它如何提高前端应用的首屏加载时间？</b><span>6 个要点</span></span><span class="p num">18</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / 流程</div>
+  <h2 class="title reveal">什么是 Node.js？它是如何工作的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>Node.js 是基于 Chrome V8 引擎的 JavaScript 运行时，让 JS 脱离浏览器在服务端执行，采用事件驱动与非阻塞 I/O 设计。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>核心组成：</b><p>V8 负责解析与执行 JS，libuv 提供事件循环与线程池处理异步 I/O，内置模块与绑定层把 JS 连接到操作系统能力。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>工作原理：</b><p>主线程单线程执行 JS，I/O 操作交给 libuv 线程池或系统异步接口，完成后由事件循环把回调压入队列依次执行，从而高并发不阻塞。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>特点：</b><p>事件驱动、非阻塞 I/O、单线程却能处理海量并发连接，适合 I/O 密集型场景而不适合 CPU 密集型任务。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>适用场景：</b><p>API 服务、BFF 中间层、实时通信与前端工具链；CPU 密集任务要用 Worker Threads 或子进程拆分。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>所谓单线程仅指 JS 执行线程单，libuv 线程池默认四个线程处理文件与 DNS 等，千万别用同步计算占死事件循环。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / ANSWER</div>
+  <h2 class="title reveal">Node.js 中的全局对象有哪些？举例说明它们的用途。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>全局命名空间：</b><p>global 与 globalThis 是全局对象，模块内顶层声明的变量并非真正全局，需要显式挂到全局对象上才能跨模块共享。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>进程对象：</b><p>process 提供进程信息与环境变量，常用 process.env 读配置、process.argv 读命令行参数、process.nextTick 调度任务、process.cwd 取工作目录。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>定时器：</b><p>setTimeout、setInterval、setImmediate、queueMicrotask 用于调度异步任务，注意它们分属事件循环不同阶段，执行时机有差异。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>控制台与缓冲：</b><p>console 用于调试输出，Buffer 处理二进制数据，是流与文件操作的基础，深入理解 Buffer 的内存分配是进阶必备。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>其他标准 API：</b><p>模块内的 \_\_dirname 与 \_\_filename 提供路径信息，URL、TextEncoder、AbortController 等 Web 标准 API 也可直接使用。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>process.env 常存配置与密钥但要清楚它并非加密存储；setImmediate 在 check 阶段执行，nextTick 优先级高于 Promise 微任务。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / 时序</div>
+  <h2 class="title reveal">解释 Node.js 的事件循环机制，它如何处理异步操作？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>本质：</b><p>事件循环是 Node 调度异步任务的核心，由 libuv 实现，按固定阶段顺序不断循环，让单线程高效处理大量并发。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>六个阶段：</b><p>依次为 timers 执行到期定时回调、pending callbacks、idle prepare、poll 处理 I/O 回调、check 执行 setImmediate、close callbacks。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>每轮流程：</b><p>进入某阶段后执行该阶段回调队列，队列有执行上限防止饿死，阶段切换之间会清空微任务队列。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>微任务优先级：</b><p>process.nextTick 队列优先级最高，在每个阶段之间立即全部清空，其次是 Promise 微任务队列。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>异步 I/O 调度：</b><p>发起 I/O 后主线程立即返回，操作完成由系统或线程池通知，回调被放入 poll 阶段队列等待执行。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>绝不用同步阻塞代码占住事件循环；setTimeout 与 setImmediate 的先后受调用上下文影响；耗时计算交给 Worker Threads。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / ANSWER</div>
+  <h2 class="title reveal">解释 Node.js 中的非阻塞 I/O 模型。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>非阻塞 I/O 指发起读写操作后线程不等待结果，立即返回继续执行其他任务，操作完成后通过回调或事件通知程序。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>对比阻塞：</b><p>阻塞 I/O 中一个请求会占住线程直到数据就绪，高并发需大量线程；非阻塞 I/O 用单线程即可管理众多连接。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>底层实现：</b><p>libuv 在 Linux 用 epoll、macOS 用 kqueue、Windows 用 IOCP 处理网络 I/O；文件与 DNS 等无原生异步能力的走线程池模拟。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>高性能原因：</b><p>省去线程创建与上下文切换的开销，特别适合高并发 I/O 密集型场景，这是 Node 吞吐能力的关键。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>注意点：</b><p>异步不代表单次操作更快，收益在整体吞吐；CPU 密集任务依旧会阻塞事件循环，这不是非阻塞 I/O 能解决的。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>用 Promise 与 async await 管理异步流程避免回调地狱，用 cluster 利用多核，异步错误必须捕获否则会直接导致进程崩溃。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / 流程</div>
+  <h2 class="title reveal">如何在 Node.js 中实现模块化？require 和 exports 是如何工作的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>CommonJS 规范：</b><p>Node 默认模块系统，每个文件是独立模块作用域，用 require 引入依赖，用 module.exports 或 exports 对外导出。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>导出本质：</b><p>module.exports 指向真正的导出对象，exports 只是它的引用；直接给 exports 重新赋值会断开引用导致导出失效。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>加载特点：</b><p>require 是运行时同步加载，加载结果会被缓存（require.cache），重复 require 同一模块返回的是同一个实例。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>解析规则：</b><p>核心模块优先，其次相对或绝对路径文件，再到各级 node\_modules 向上查找，支持目录的 main 字段与 index 文件。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>循环依赖：</b><p>CommonJS 在执行阶段才赋值，循环引用时可能拿到尚未填充完整的导出对象，需注意模块加载顺序。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>现代项目多用 ESM 的 import export，它静态解析、支持 tree shaking 与异步加载；混用两套系统时要注意互操作限制。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / 流程</div>
+  <h2 class="title reveal">从源码级别解释 Node.js 的模块加载机制。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>整体流程：</b><p>require 调用 Module.\_load，先查缓存，再用 Module.\_resolveFilename 解析出真实路径，然后创建 Module 实例并编译执行。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>编译包装：</b><p>模块源码被包装进函数 function(exports, require, module, \_\_filename, \_\_dirname)，用 vm 的 runInThisContext 执行，实现作用域隔离。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>路径解析：</b><p>按核心模块、文件、目录、node\_modules 顺序查找，自动补全 js、json、node 扩展名，最终定位到真实文件路径。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>缓存机制：</b><p>加载完成的模块存入 Module.\_cache，键为绝对路径，再次 require 时直接返回缓存中的 module.exports，不会重复执行。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>扩展名加载：</b><p>js 走编译执行，json 用 JSON.parse 解析，node 是原生 C++ 插件通过 process.dlopen 加载，不同后缀由不同加载器处理。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>理解包装函数就能解释为何顶层 this 指向 module.exports、为何有 \_\_dirname；清缓存可用 delete require.cache 但生产环境慎用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">什么是中间件（middleware）？在 Express、Koa 中如何使用中间件？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>中间件是请求响应流程中的处理函数，依次接收请求、响应与 next，组成处理管道，完成日志、鉴权、解析、错误处理等横切逻辑。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>Express 中间件：</b><p>本质是接收 req、res、next 的函数，通过 app.use 注册并按顺序执行，调用 next 把控制权交给下一个中间件。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>路由与错误中间件：</b><p>Express 支持带路径前缀的中间件，四参数的错误处理中间件专门捕获 next(err) 抛出的异常。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>Koa 中间件：</b><p>采用接收 ctx 与 next 的形式，基于 async await 的洋葱模型，await next 前后分别对应请求与响应阶段的处理。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>核心差异：</b><p>Express 是线性顺序调用、next 显式传递；Koa 借 await next 实现请求与响应双向控制，异步与错误处理更优雅。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>中间件顺序决定行为（body 解析必须在路由之前）；Koa 洋葱模型适合统一计时与响应包装，Express 生态中间件更丰富。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / ANSWER</div>
+  <h2 class="title reveal">Express、Koa 的源码是如何实现和工作的？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>Express 本质：</b><p>基于 Connect 的路由与中间件框架，核心是 Layer 与 Route，app.use 把中间件包装成 Layer 存入 stack 数组。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>请求处理：</b><p>请求到来时顺序遍历 stack，用 path-to-regexp 匹配路径，命中则执行对应 handle，由 next 驱动下一个 Layer。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>Koa 核心：</b><p>更轻量，核心是 compose 函数把中间件数组组合成单个函数，利用闭包与 Promise 递归实现洋葱模型。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>ctx 上下文：</b><p>Koa 把 req 与 res 封装成 Context 对象并代理常用属性方法，中间件统一通过 ctx 访问请求与响应。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>异步与错误：</b><p>Koa 全链路 async await，用 try catch 或 app.on 的 error 事件统一处理异常，避免 Express 回调式错误层层传递。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>读懂 compose 里递归 await next 就能手写洋葱模型；Express 5 已原生支持 Promise 错误传递，选型要结合生态与异步写法偏好。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">什么是数据库？为什么需要数据库存储？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>数据库是按数据结构组织、存储与管理数据的系统，对外提供高效的增删改查、事务与一致性保障能力。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>为什么需要：</b><p>文件系统难以处理并发访问、海量检索、一致性约束与安全控制，数据库把这些通用能力系统化、标准化。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心价值：</b><p>持久化保证数据不丢失，索引与查询引擎加速检索，事务保证操作原子性与一致性，权限与备份保障安全与可靠。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>分类视角：</b><p>关系型数据库用二维表与 SQL 强调 ACID，非关系型数据库按文档、键值、列族等模型组织，强调灵活与扩展。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>应用定位：</b><p>全栈视角下数据库常识用于理解 BFF 层、接口设计与数据建模，是前后端协作的必要基础。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>选型要看数据结构、一致性要求、并发量与扩展方式，切忌追新盲目上 NoSQL 而忽略业务真实需求。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / 对比</div>
+  <h2 class="title reveal">常见的数据库有哪些？什么是关系型数据库和非关系型数据库？它们有什么区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>常见关系型：</b><p>MySQL、PostgreSQL、Oracle、SQL Server 使用表结构与 SQL，支持事务与复杂查询，适合强一致场景。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>常见非关系型：</b><p>Redis 是键值缓存，MongoDB 是文档库，Cassandra 是列族库，Neo4j 是图数据库，各自针对特定场景优化。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心差异：</b><p>关系型 schema 固定、支持 SQL 与多表 JOIN、强调 ACID；非关系型 schema 灵活、通常不支持 JOIN、倾向水平扩展与 BASE。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>一致性取舍：</b><p>关系型追求强一致，非关系型常以最终一致换取性能与扩展性，本质是 CAP 定理中的取舍。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>扩展方式：</b><p>关系型多靠垂直扩展与分库分表，非关系型天然易于水平分片扩展。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>典型组合是 MySQL 存业务数据加 Redis 做缓存与会话、MongoDB 存灵活文档；面试要能结合场景说清选型理由。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / 对比</div>
+  <h2 class="title reveal">MySQL 的存储引擎有哪些？InnoDB 与 MyISAM 的区别是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>常见引擎：</b><p>InnoDB、MyISAM、Memory、Archive 等，可用 SHOW ENGINES 查看，建表时通过 engine 参数指定。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>InnoDB：</b><p>支持事务与行级锁、支持外键、具备崩溃安全恢复能力，采用聚簇索引，是 MySQL5.5 之后的默认引擎。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>MyISAM：</b><p>不支持事务与行锁（只有表锁）、不支持外键，全文索引较强、计数快，但崩溃后表容易损坏。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>核心区别：</b><p>事务支持、锁粒度（行锁对表锁）、外键、崩溃恢复能力，这些差异决定高并发写场景必须选 InnoDB。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>索引结构：</b><p>InnoDB 数据与主键聚簇存储，MyISAM 索引与数据分离，InnoDB 二级索引的叶子节点存的是主键值。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>现代业务基本无条件选 InnoDB；MyISAM 仅存于历史系统或特定只读报表场景，面试要讲清行锁对并发的意义。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / ANSWER</div>
+  <h2 class="title reveal">MySQL 中有哪些常见的操作？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>DDL 数据定义：</b><p>CREATE、ALTER、DROP 管理库表结构，如建表、加字段、修改索引，属于结构性操作。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>DML 数据操作：</b><p>INSERT、UPDATE、DELETE 负责增删改数据，UPDATE 与 DELETE 务必带 WHERE 条件，否则会影响全表。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>DQL 数据查询：</b><p>SELECT 配合 WHERE、GROUP BY、HAVING、ORDER BY、LIMIT 以及 JOIN 多表关联，是使用频率最高的操作。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>DCL 数据控制：</b><p>GRANT 与 REVOKE 管理用户权限，是数据库安全与最小权限原则的落地点。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>事务控制：</b><p>START TRANSACTION 开启、COMMIT 提交、ROLLBACK 回滚、SAVEPOINT 设置保存点，界定事务边界。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>写 SQL 要注意索引命中、避免 SELECT 星号、大批量操作分批执行；生产改表要评估锁表时间，必要时用在线 DDL 工具。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / ANSWER</div>
+  <h2 class="title reveal">什么是事务？MySQL 中如何管理事务？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>事务是一组不可分割的数据库操作序列，要么全部成功要么全部回滚，以此保证数据的一致性。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>ACID 四性：</b><p>原子性指全成或全败，一致性指状态合法，隔离性指并发事务互不干扰，持久性指提交后数据不丢失。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>隔离级别：</b><p>读未提交、读已提交、可重复读（MySQL 默认）、串行化，级别越高一致性越强但并发性能越低。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>并发问题：</b><p>脏读、不可重复读、幻读；可重复读借助 MVCC 与间隙锁解决了大部分幻读问题。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>使用方式：</b><p>START TRANSACTION 开启、COMMIT 提交、ROLLBACK 回滚，可设 SAVEPOINT 部分回滚；注意只有 InnoDB 支持事务且 DDL 会隐式提交。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>转账是经典案例；要避免长事务与大事务，注意锁顺序防止死锁，前端面试也要能讲清事务边界的概念。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / ANSWER</div>
+  <h2 class="title reveal">什么是索引？MySQL 中有哪些类型的索引？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>索引是帮助 MySQL 高效获取数据的一种数据结构，本质是以空间换时间，作用类似书本目录。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>数据结构：</b><p>InnoDB 默认使用 B 加树索引，哈希索引适合等值查询，全文索引用于文本搜索，空间索引用于地理数据。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>类型划分：</b><p>有普通索引、唯一索引、主键聚簇索引、组合索引、前缀索引；按物理实现又分聚簇索引与二级索引。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>B 加树优势：</b><p>树形结构矮胖减少磁盘 I/O，叶子节点有序且相互链接，非常适合范围查询与排序。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>索引代价：</b><p>索引占用额外磁盘空间，并降低写入速度（增删改都要维护索引），因此绝非越多越好。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>遵循最左前缀原则设计组合索引，警惕索引失效场景（函数、隐式转换、前置模糊 like、or 等），用 EXPLAIN 验证是否命中。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / ANSWER</div>
+  <h2 class="title reveal">MySQL 如何执行查询优化？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>优化器流程：</b><p>解析 SQL 生成语法树，经预处理与重写后，基于成本模型选择代价最低的执行计划。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>索引选择：</b><p>优化器对比全表扫描与走索引的代价，统计信息不准会导致选错索引，可用 ANALYZE TABLE 更新统计信息。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>EXPLAIN 工具：</b><p>重点看 type（从 system、const、ref、range 到 index、ALL）、key 实际使用索引、rows 预估扫描行数与 Extra 信息。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>常见优化：</b><p>避免 SELECT 星号、合理建组合索引实现覆盖查询、不在索引列上做函数运算、用 LIMIT 优化深分页、小表驱动大表。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>SQL 改写：</b><p>子查询有时改 JOIN 更高效，OR 改 UNION，大 IN 适当拆分，利用覆盖索引减少回表次数。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>用慢查询日志定位问题 SQL，配合 pt-query-digest 分析，再结合缓存与读写分离；面试强调用数据说话而非凭感觉。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">解释 SQL 注入攻击以及如何防止？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>SQL 注入指攻击者在输入中拼接恶意 SQL，若后端将用户输入直接拼进 SQL 字符串执行，可绕过鉴权、拖库或删表。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>危害：</b><p>可造成登录绕过（注入永真条件）、敏感数据泄露、拖库删表，甚至进一步提权控制服务器。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>根本防御：</b><p>使用参数化查询或预编译语句，让 SQL 结构与数据分离，用户输入只作数据不作语义；mysql2 等库用占位符传参。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>辅助手段：</b><p>输入校验与白名单、最小权限数据库账号、ORM 构造查询、错误信息不回显，WAF 仅作为补充防线。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>Node 实践：</b><p>绝不手工字符串拼接 SQL，统一用连接池加参数化；order by 等动态部分用白名单映射而非直接拼接用户输入。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>ORM（如 Sequelize、Prisma）默认参数化，但原生查询仍需警惕；代码审查要重点检查每一处 SQL 拼接点。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 17 题">
+  <div class="eyebrow reveal">Q17 / 流程</div>
+  <h2 class="title reveal">什么是服务端渲染（SSR）？它如何提高前端应用的首屏加载时间？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>服务端渲染指由服务器生成完整 HTML 再返回浏览器，浏览器拿到即可直接呈现，与客户端渲染 CSR 相对。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>首屏原理：</b><p>CSR 要先下载并执行 JS 包才能渲染，白屏时间长；SSR 直出 HTML 让首屏内容立即可见，同时利于 SEO 与社交分享抓取。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>工作流程：</b><p>服务器请求数据、组件渲染成 HTML 字符串、注入初始状态后返回浏览器，浏览器再通过 hydrate 激活接管交互。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>收益与代价：</b><p>首屏快、SEO 好，但服务器压力大、复杂度高（水合不匹配、仅在服务端存在的 API），还要处理数据预取与降级。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>进阶形态：</b><p>SSG 静态站点生成适合内容固定的页面，ISR 增量静态再生成兼顾静态性能与动态更新，流式 SSR 可逐步输出内容。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>React 用 Next.js、Vue 用 Nuxt；要监控水合错误、对动态数据做降级，并衡量业务是否真的需要 SSR 而非盲目上马。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 高阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">二、Node-服务器-数据库　|　共 17 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

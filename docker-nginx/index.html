@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>三、Docker-部署-NGINX · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 03</div>
+  <div class="big reveal">Docker-部署-NGINX</div>
+  <div class="sub reveal">高阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 18 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 18 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>描述从代码提交到生产部署的整个前端部署流程。</b><span>6 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>如何实现前端项目的自动化测试和部署？</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>描述如何使用 Docker 容器化技术来部署前端应用。</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>解释前端安全性在部署过程中需要考虑哪些方面？</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>如何配置前端项目以支持国际化和本地化？</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>描述 Nginx 如何作为反向代理服务器在前端部署中使用。</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>Nginx 如何配置以解决前端跨域问题？</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>描述 Nginx 如何实现负载均衡以及它的负载均衡算法有哪些？</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>Nginx 配置中的 location 指令是用来做什么的？请给出一个示例。</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>解释 Nginx 的 gzip 压缩如何工作以及如何配置它。</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>如何配置 Nginx 来提高前端静态文件的访问速度？</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>如何在 Nginx 中配置 SSL/TLS 来提高网站的安全性？</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>解释 Docker 的基本概念和它如何改变了软件部署？</b><span>6 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>Docker 镜像和容器有什么区别？</b><span>6 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>如何使用 Dockerfile 来创建一个 Docker 镜像？</b><span>6 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>在 Docker 容器化的前端应用中，如何实现自动化构建和部署？</b><span>6 个要点</span></span><span class="p num">17</span></div><div class="toc-item" data-goto="18"><span class="n num">17</span><span class="t"><b>如何使用 Docker 解决前端应用的跨环境一致性问题？</b><span>6 个要点</span></span><span class="p num">18</span></div><div class="toc-item" data-goto="19"><span class="n num">18</span><span class="t"><b>描述如何使用 Docker 进行前端性能优化测试。</b><span>6 个要点</span></span><span class="p num">19</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / 流程</div>
+  <h2 class="title reveal">描述从代码提交到生产部署的整个前端部署流程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>整体链路：</b><p>本地开发提交代码、代码评审、CI 持续集成、构建产物入制品库、CD 持续部署到各环境、灰度验证、全量发布与监控回滚。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>提交与集成：</b><p>开发者推送代码触发 webhook，CI 拉取代码、安装依赖、执行 lint 与单元测试、打包生成带内容哈希的静态资源。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>制品管理：</b><p>把构建产物打成镜像或压缩包上传制品仓库，打上版本号与 commit 标签，保证每次发布可追溯、可定位。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>发布策略：</b><p>先发到测试与预发环境验证，生产采用灰度、蓝绿或金丝雀发布，先放小流量观察指标，确认无误再全量。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>部署落地：</b><p>静态资源上传 CDN 并刷新缓存，入口 HTML 走对象存储或源站，Nginx 完成路由、缓存头与安全头的配置。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>关键是自动化与可回滚，任何手工步骤都是故障源；依赖要锁版本保证构建可复现，用容器保证环境一致。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / ANSWER</div>
+  <h2 class="title reveal">如何实现前端项目的自动化测试和部署？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>测试分层：</b><p>单元测试用 Vitest 或 Jest 覆盖函数与组件，集成测试验证模块协作，E2E 用 Playwright 或 Cypress 覆盖核心用户流程。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>流水线配置：</b><p>在 GitLab CI、GitHub Actions 或 Jenkins 定义流水线，push 或 PR 触发，依次执行 install、lint、test、build、deploy 阶段。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>质量门禁：</b><p>设置测试覆盖率阈值、lint 不通过禁止合并、构建产物体积预算，确保进入部署环节的产物是合格的。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>渐进部署：</b><p>构建成功后自动发布到测试环境，经人工或自动审批后逐级 promote 到预发与生产，降低误操作风险。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>效率优化：</b><p>缓存 node\_modules 与构建产物、使用 pnpm 加速安装、镜像分层复用，缩短流水线时长。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>核心是让流水线可重复、可追溯、可回滚，失败要能定位到具体阶段；E2E 要跑在类生产环境以避免假阳性。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / ANSWER</div>
+  <h2 class="title reveal">描述如何使用 Docker 容器化技术来部署前端应用。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>镜像构建：</b><p>编写 Dockerfile，采用多阶段构建——第一阶段用 node 镜像安装依赖并打包，第二阶段用 nginx 镜像只拷贝构建产物。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>运行容器：</b><p>通过 docker run 或 compose 启动容器，把容器端口映射到宿主机，并挂载自定义的 nginx 配置文件。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>分层缓存：</b><p>先拷贝依赖清单安装依赖、再拷贝源码，利用 Docker 的层缓存让代码变更时跳过重复安装，加速构建。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>镜像管理：</b><p>把镜像推送到 Harbor 或 Docker Hub 等仓库，用版本号与 commit 打标签，生产环境只拉取指定 tag 的镜像。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>规模编排：</b><p>单机用 docker compose 管理多容器，规模上用 Kubernetes 实现滚动更新、服务发现、弹性伸缩与自愈。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>前端容器本质是 nginx 加静态文件，重点在镜像瘦身、配置外置（环境变量或挂载）与健康检查。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / 流程</div>
+  <h2 class="title reveal">解释前端安全性在部署过程中需要考虑哪些方面？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>传输安全：</b><p>全站强制 HTTPS 并开启 HSTS，禁用老旧 TLS 版本与弱套件，彻底消除 HTTP 与 HTTPS 混合内容。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>安全响应头：</b><p>配置 CSP 限制脚本来源、X-Content-Type-Options 防 MIME 嗅探、X-Frame-Options 防点击劫持、Referrer-Policy 控制来源信息泄露。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>敏感信息：</b><p>构建产物中不得包含密钥与后端敏感地址，区分构建时与运行时环境变量，生产环境关闭 source map 防止源码泄露。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>供应链安全：</b><p>锁定依赖版本、用 audit 工具扫描漏洞、基础镜像选官方瘦身版并定期更新，容器以最小权限运行。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>权限隔离：</b><p>容器以非 root 用户运行、文件系统只读、限制 Linux 能力，CI 凭证遵循最小权限并定期轮换。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>部署是安全的最后一道关，要把安全头固化进 nginx 模板并纳入代码审查，定期扫描镜像与依赖漏洞。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / ANSWER</div>
+  <h2 class="title reveal">如何配置前端项目以支持国际化和本地化？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>概念区分：</b><p>i18n 国际化是让产品具备支持多语言的设计能力，l10n 本地化是针对具体地区做翻译、日期与货币格式等适配。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>资源组织：</b><p>把文案抽离成语言包并按 key 取值，用 react-i18next 或 vue-i18n 管理，严禁在代码中硬编码某种语言的文案。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>动态切换：</b><p>语言状态持久化到本地存储或 Cookie，切换语言时实时重渲染，语言包按需加载以减小首屏体积。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>格式适配：</b><p>日期、数字与货币用 Intl API 按区域格式化，处理复数、性别等语法差异，并兼顾从右到左的 RTL 布局。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>路由与构建：</b><p>按语言使用路由前缀或子域名，构建时可产出多份静态站点，SEO 场景要配置 hreflang 标注语言版本。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>文案 key 要有命名规范、缺失翻译要有兜底与上报；避免拼接句子造成不同语言语序错误，应使用占位符插值。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / ANSWER</div>
+  <h2 class="title reveal">描述 Nginx 如何作为反向代理服务器在前端部署中使用。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>定义：</b><p>反向代理指 Nginx 接收客户端请求后转发到后端服务，并把响应返回客户端，客户端感知不到真实后端服务器。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>核心作用：</b><p>统一入口、隐藏后端细节，实现负载均衡、SSL 终结（在 Nginx 卸载 HTTPS）、静态资源直出与动态请求转发。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>配置要点：</b><p>用 location 匹配路径，静态资源通过 root 或 alias 直接返回，接口路径用 proxy\_pass 转发到上游并可改写请求头。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>核心优势：</b><p>让前后端挂在同一域名下从根本上消除跨域，同时可做缓存、压缩、限流，便于灰度发布与故障熔断。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>高阶能力：</b><p>可代理 WebSocket（设置 Upgrade 头）、复用上游长连接 keepalive，并控制请求缓冲与超时。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>反向代理是前端部署的标准姿势，要特别理解 proxy\_pass 结尾有无斜杠导致的路径拼接差异，并用 X-Forwarded-For 传递真实 IP。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">Nginx 如何配置以解决前端跨域问题？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>思路一反向代理：</b><p>让前端页面与后端接口处于同一域名下，Nginx 把 API 路径转发到后端，浏览器看到的是同源请求，从根本上绕开跨域限制。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>代理配置要点：</b><p>用 location 匹配接口前缀，proxy\_pass 指向后端地址，设置 Host 与 X-Real-IP 等请求头，必要时用 rewrite 去掉前缀。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>思路二 CORS 头：</b><p>也可用 add\_header 添加 Access-Control-Allow-Origin 等响应头，并对 OPTIONS 预检请求直接返回 204 快速放行。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>方案对比：</b><p>反向代理隐藏后端、无需后端配合且更安全，是生产首选；CORS 需要服务端显式授权，适合对外开放 API 的场景。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>注意点：</b><p>add\_header 存在配置继承规则，层级设置不当会失效；携带凭证的请求不能把 Allow-Origin 设为通配星号。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>面试要强调跨域本质是浏览器的安全策略，解法要么通过代理让请求同源，要么由服务端显式授权（CORS）。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / ANSWER</div>
+  <h2 class="title reveal">描述 Nginx 如何实现负载均衡以及它的负载均衡算法有哪些？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>基本原理：</b><p>用 upstream 指令定义一组后端服务器，proxy\_pass 指向该 upstream，Nginx 按指定算法把请求分发到不同节点。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>轮询：</b><p>默认算法，请求按顺序轮流分配到各节点，简单公平但不考虑节点实际负载与性能差异。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>加权轮询：</b><p>给节点设置 weight 权重，性能更强的机器承担更多请求，适合异构服务器组成的集群。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>IP 哈希：</b><p>按客户端 IP 计算哈希值固定分配到某节点，实现会话保持，让同一用户始终访问同一台后端。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>最少连接与其他：</b><p>least\_conn 把请求给当前活跃连接最少的节点更贴合实际负载，此外还有按响应时间的 fair 与 url\_hash。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>配合 max\_fails 与 fail\_timeout 剔除故障节点；会话保持更推荐用 Redis 集中管理而非 ip\_hash，并注意被动健康检查的局限。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">Nginx 配置中的 location 指令是用来做什么的？请给出一个示例。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>作用：</b><p>location 根据请求 URI 匹配不同配置块，决定请求由谁处理（静态文件、反向代理或重定向），是 Nginx 配置的核心。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>匹配类型：</b><p>包括精确匹配等号、普通前缀匹配、带优先级的 ^~ 前缀匹配、区分大小写的 ~ 正则与不区分的 ~\* 正则，以及通配匹配。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>匹配优先级：</b><p>先精确匹配，再做最长前缀匹配；^~ 命中则跳过正则，否则按配置顺序匹配正则，最后用普通前缀兜底。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>常见示例：</b><p>location 斜杠根路径配置 root 指向静态目录并用 try\_files 回退 index.html 支撑前端 history 路由；location /api 配 proxy\_pass 转发接口。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>关键细节：</b><p>root 与 alias 的路径拼接规则不同；try\_files 配合 index.html 可避免刷新页面 404；命名 location 用于内部重定向。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>面试常考点是用 try\_files 加 index.html 解决单页应用 history 路由刷新 404；同时要警惕 location 顺序与正则覆盖陷阱。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / 流程</div>
+  <h2 class="title reveal">解释 Nginx 的 gzip 压缩如何工作以及如何配置它。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>工作原理：</b><p>Nginx 在返回响应时对符合类型的资源用 gzip 算法压缩后再传输，浏览器接收后自动解压，显著减小传输体积。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>核心配置：</b><p>gzip on 开启压缩，gzip\_types 指定压缩的 MIME 类型（文本、JS、CSS、JSON 等），gzip\_comp\_level 设压缩级别，gzip\_min\_length 设最小压缩阈值。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>配合指令：</b><p>gzip\_vary on 添加 Vary 头帮助 CDN 正确缓存，gzip\_buffers 设缓冲区，gzip\_disable 排除老旧浏览器，gzip\_proxied 控制代理请求的压缩。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>取舍：</b><p>压缩消耗 CPU，级别越高压缩率越高但开销越大，通常取 5 到 6 折中；图片与视频等已压缩格式无需重复压缩。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>与 Brotli 对比：</b><p>br 压缩率更高但需要额外模块，可同时开启并按客户端 Accept-Encoding 头协商选择最优算法。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>构建阶段预生成压缩文件并开启 gzip\_static 直接发送，可免去运行时 CPU 消耗；注意工具里看到的传输大小与真实资源大小的差异。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">如何配置 Nginx 来提高前端静态文件的访问速度？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>缓存头：</b><p>对带内容哈希的静态资源设置很长的 expires 或 max-age 加 immutable，HTML 入口设 no-cache 保证版本更新能生效。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>压缩传输：</b><p>开启 gzip 或 brotli 压缩文本类资源，减小网络传输体积，这是收益最高的手段之一。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>零拷贝发送：</b><p>开启 sendfile 让文件不经用户态直接由内核发送，配合 tcp\_nopush 提升网络利用率与吞吐。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>连接优化：</b><p>合理设置 keepalive\_timeout 复用连接、开启 HTTP2 多路复用，减少握手开销并提升并发能力。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>CDN 配合：</b><p>静态资源托管到 CDN 边缘节点，Nginx 作为源站输出正确的缓存头，配合缓存预热减少回源。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>还可开启 open\_file\_cache 缓存文件描述符、合理设置 etag；核心方针是让浏览器与 CDN 多缓存、少回源、传得更小。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / ANSWER</div>
+  <h2 class="title reveal">如何在 Nginx 中配置 SSL/TLS 来提高网站的安全性？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>证书准备：</b><p>申请 CA 签发的证书（也可用免费证书），确保域名匹配并部署完整证书链，妥善保管私钥。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>基本配置：</b><p>在 443 端口启用 ssl，指定证书与私钥路径，只开启 TLS1.2 与 TLS1.3，禁用 SSLv3、TLS1.0 等老旧协议。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>安全加固：</b><p>选用安全的密码套件（如 ECDHE 配合 AES-GCM），开启会话缓存与会话票据提升握手性能，并开启 HSTS 强制 HTTPS。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>HTTP 跳转：</b><p>80 端口配置返回 301 重定向到 HTTPS，避免用户通过明文访问造成信息泄露。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>OCSP Stapling：</b><p>开启 OCSP Stapling 由服务器缓存并下发证书状态，减少客户端校验证书的延迟。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>配置后用在线评测工具检查等级，注意证书到期自动续期与私钥权限保护；Nginx 做 SSL 终结后与后端走内网明文通信。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / ANSWER</div>
+  <h2 class="title reveal">解释 Docker 的基本概念和它如何改变了软件部署？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>核心概念：</b><p>Docker 是容器化平台，把应用及其依赖打包成镜像，镜像运行后成为容器，容器本质上是被隔离的进程。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>三大要素：</b><p>镜像是只读的分层模板，容器是镜像的运行实例并带可写层，仓库用于分发与存放镜像（如 Docker Hub 与 Harbor）。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>对比虚拟机：</b><p>容器共享宿主机内核、不需要完整的客户机操作系统，因此更轻量、启动更快、资源占用更少。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>部署变革：</b><p>实现一次构建到处运行，彻底解决环境不一致问题；标准化交付物让开发、测试、生产环境完全一致。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>生态价值：</b><p>配合 Compose 编排多容器，配合 Kubernetes 实现大规模调度、弹性伸缩与故障自愈。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>容器不是轻量虚拟机，理解命名空间（实现隔离）与控制组（实现资源限制）这两大底层基石，才能真正讲清容器原理。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / 对比</div>
+  <h2 class="title reveal">Docker 镜像和容器有什么区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>镜像定义：</b><p>镜像是只读的静态模板，包含运行应用所需的代码、运行时、库与配置，采用分层联合文件系统存储。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>容器定义：</b><p>容器是镜像的运行实例，拥有自己独立的可写层，本质上是一个被隔离并限定资源的进程。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>核心区别：</b><p>镜像是静态只读的文件快照，容器是动态有生命周期的运行实体；同一个镜像可以启动多个相互隔离的容器。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>状态差异：</b><p>镜像内容不会改变，容器内的数据修改只存在于可写层，容器删除后修改即丢失，需要持久化时必须挂载数据卷。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>类比理解：</b><p>可以把镜像类比为面向对象中的类，把容器类比为由这个类创建出的对象实例。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>理解分层机制才能写好 Dockerfile（把易变层放后面复用缓存）；生产环境用数据卷或绑定挂载保存需要持久化的数据。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / ANSWER</div>
+  <h2 class="title reveal">如何使用 Dockerfile 来创建一个 Docker 镜像？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>基本结构：</b><p>Dockerfile 是由一系列指令组成的文本文件，docker build 按顺序执行每条指令并逐层生成镜像。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>常用指令：</b><p>FROM 指定基础镜像，WORKDIR 设置工作目录，COPY 拷贝文件，RUN 执行命令安装依赖，EXPOSE 声明端口，CMD 或 ENTRYPOINT 定义启动命令。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>多阶段构建：</b><p>第一阶段用 node 镜像编译打包，第二阶段用 nginx 镜像只拷贝打包产物，既大幅减小镜像体积又缩减攻击面。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>分层优化：</b><p>先拷贝依赖清单与锁文件安装依赖，再拷贝业务源码，利用层缓存让源码变更时无需重装依赖。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>构建命令：</b><p>用 docker build 加 -t 指定标签，需要强制重建时加 --no-cache，构建完成后用 docker push 推送到仓库。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>用 .dockerignore 排除 node\_modules 与本地文件，容器以非 root 用户运行，镜像打上版本号与 commit 便于追踪。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">在 Docker 容器化的前端应用中，如何实现自动化构建和部署？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>触发机制：</b><p>代码推送或合并到主分支时触发 CI 流水线（GitHub Actions、GitLab CI 或 Jenkins）开始构建。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>构建镜像：</b><p>在流水线中执行 docker build 构建前端镜像（nginx 加静态产物），用 commit 短哈希或版本号作为镜像 tag。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>推送仓库：</b><p>登录镜像仓库后推送镜像，保证各环境拉取的是同一个不可变制品，避免环境间产物差异。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>部署更新：</b><p>生产服务器或 Kubernetes 拉取新镜像并滚动更新，先启动新容器且健康检查通过后再停止旧容器，实现零停机发布。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>快速回滚：</b><p>镜像带版本 tag，出现问题时直接切回上一版本的 tag 并重启容器，回滚速度快且风险低。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>配置要外置到环境变量或配置中心，避免为改配置重新构建镜像；配合健康检查与监控实现自动故障转移。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 17 题">
+  <div class="eyebrow reveal">Q17 / ANSWER</div>
+  <h2 class="title reveal">如何使用 Docker 解决前端应用的跨环境一致性问题？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>问题本质：</b><p>开发、测试、生产环境的 Node 版本、系统库与配置差异，导致「在我的机器上能跑、上线就出错」的经典问题。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>解决思路：</b><p>把应用与全部依赖封装进镜像，镜像成为唯一交付物，各环境都运行同一个镜像，从而消除环境差异。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>落地要点：</b><p>基础镜像固定具体版本而非使用 latest，依赖锁定版本（锁文件），构建参数显式声明，杜绝隐式依赖。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>配置区分：</b><p>环境差异通过环境变量或挂载配置注入，镜像本身保持一致，避免为不同环境构建不同镜像。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>编排一致性：</b><p>用 Compose 文件定义服务拓扑，开发时一条命令启动全套环境，与生产编排保持同构。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>一致性的核心是「不可变基础设施」——镜像构建完成后不再修改，任何变更都通过重新构建与替换容器完成。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 18 题">
+  <div class="eyebrow reveal">Q18 / ANSWER</div>
+  <h2 class="title reveal">描述如何使用 Docker 进行前端性能优化测试。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>环境一致性：</b><p>用容器固定测试环境（浏览器版本、Node 版本、机器资源配置），保证多次性能数据可比、可复现。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>容器化工具：</b><p>在容器中运行 Lighthouse、WebPageTest 或 Playwright 等工具，对各版本页面自动执行性能评分与指标采集。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>资源限制：</b><p>通过容器启动参数限制 CPU 与内存、模拟弱网环境，测试页面在低端设备与慢网络下的真实表现。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>对照测试：</b><p>为不同优化方案（打包策略、gzip 与 brotli、不同 CDN 配置）构建镜像，跑同一套基准脚本做 A/B 对比。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>监控门禁：</b><p>采集首屏时间、最大内容绘制、布局偏移与包体积等指标纳入 CI，超过阈值就阻断发布防止性能劣化。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>实战：</b><p>容器本身有性能开销且宿主机存在差异，数据应看横向对比而非绝对值；把性能测试前置到 CI 才是最有效的防劣化手段。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 高阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">三、Docker-部署-NGINX　|　共 18 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1521">
+<title>六、计算机网络面试题 · 前端面试精讲</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<section class="slide cover active" data-title="封面">
+  <div class="stripe"></div>
+  <div class="eyebrow reveal">FRONTEND INTERVIEW · STAGE 02</div>
+  <div class="big reveal">计算机网络面试题</div>
+  <div class="sub reveal">进阶篇 · 面试精讲</div>
+  <div class="meta reveal">高级工程师视角 · 33 道高频题 · 流程图与原理拆解<br>从「会答」到「答到点上」</div>
+</section>
+<section class="slide" data-title="目录">
+  <div class="eyebrow reveal">CONTENTS</div>
+  <h2 class="title reveal">本题目录 · 33 题</h2>
+  <div class="rule reveal"></div>
+  <div class="toc-list reveal"><div class="toc-item" data-goto="2"><span class="n num">01</span><span class="t"><b>描述 HTTP 请求的整个过程。</b><span>6 个要点</span></span><span class="p num">02</span></div><div class="toc-item" data-goto="3"><span class="n num">02</span><span class="t"><b>在浏览器中输入 URL 到页面加载完成的过程中，涉及到哪些 HTTP 相关的技术</b><span>6 个要点</span></span><span class="p num">03</span></div><div class="toc-item" data-goto="4"><span class="n num">03</span><span class="t"><b>HTTP 请求方法有哪些？POST 和 GET 的区别是什么？</b><span>6 个要点</span></span><span class="p num">04</span></div><div class="toc-item" data-goto="5"><span class="n num">04</span><span class="t"><b>什么是 HTTP 持久连接（HTTP Keep-Alive）？它如何工作？</b><span>6 个要点</span></span><span class="p num">05</span></div><div class="toc-item" data-goto="6"><span class="n num">05</span><span class="t"><b>解释 HTTP 状态码 200、301、404、500 分别表示什么意思？</b><span>6 个要点</span></span><span class="p num">06</span></div><div class="toc-item" data-goto="7"><span class="n num">06</span><span class="t"><b>HTTP 和 HTTPS 的主要区别是什么？</b><span>6 个要点</span></span><span class="p num">07</span></div><div class="toc-item" data-goto="8"><span class="n num">07</span><span class="t"><b>HTTPS 如何保证传输的安全性？</b><span>6 个要点</span></span><span class="p num">08</span></div><div class="toc-item" data-goto="9"><span class="n num">08</span><span class="t"><b>什么是 SSL/TLS 协议？它们在 HTTPS 中扮演什么角色？</b><span>6 个要点</span></span><span class="p num">09</span></div><div class="toc-item" data-goto="10"><span class="n num">09</span><span class="t"><b>证书颁发机构（CA）在 HTTPS 中起什么作用？</b><span>6 个要点</span></span><span class="p num">10</span></div><div class="toc-item" data-goto="11"><span class="n num">10</span><span class="t"><b>HTTP2 相比于 HTTP1 有哪些主要改进？</b><span>6 个要点</span></span><span class="p num">11</span></div><div class="toc-item" data-goto="12"><span class="n num">11</span><span class="t"><b>如何通过 HTTP 头信息控制缓存？</b><span>6 个要点</span></span><span class="p num">12</span></div><div class="toc-item" data-goto="13"><span class="n num">12</span><span class="t"><b>解释 HTTP3 的主要特点和改进，它与 HTTP2 相比有哪些不同？</b><span>6 个要点</span></span><span class="p num">13</span></div><div class="toc-item" data-goto="14"><span class="n num">13</span><span class="t"><b>CDN 的基本工作原理是什么？</b><span>6 个要点</span></span><span class="p num">14</span></div><div class="toc-item" data-goto="15"><span class="n num">14</span><span class="t"><b>使用 CDN 有哪些显著的优势和潜在的缺点？</b><span>6 个要点</span></span><span class="p num">15</span></div><div class="toc-item" data-goto="16"><span class="n num">15</span><span class="t"><b>在前端项目中如何选择和使用 CDN 来优化资源加载？</b><span>6 个要点</span></span><span class="p num">16</span></div><div class="toc-item" data-goto="17"><span class="n num">16</span><span class="t"><b>如果 CDN 节点宕机，如何确保网站内容的可用性？</b><span>6 个要点</span></span><span class="p num">17</span></div><div class="toc-item" data-goto="18"><span class="n num">17</span><span class="t"><b>什么是 DNS 服务器？它的作用是什么？</b><span>6 个要点</span></span><span class="p num">18</span></div><div class="toc-item" data-goto="19"><span class="n num">18</span><span class="t"><b>DNS 解析过程是什么？请从输入网址到浏览器开始加载页面的过程进行描述。</b><span>6 个要点</span></span><span class="p num">19</span></div><div class="toc-item" data-goto="20"><span class="n num">19</span><span class="t"><b>什么是 DNS 预解析（DNS Prefetching）？在前端优化中如何应用它</b><span>6 个要点</span></span><span class="p num">20</span></div><div class="toc-item" data-goto="21"><span class="n num">20</span><span class="t"><b>TCP 和 UDP 的基本区别是什么？</b><span>6 个要点</span></span><span class="p num">21</span></div><div class="toc-item" data-goto="22"><span class="n num">21</span><span class="t"><b>描述 TCP 的三次握手。</b><span>6 个要点</span></span><span class="p num">22</span></div><div class="toc-item" data-goto="23"><span class="n num">22</span><span class="t"><b>解释 TCP 的四次挥手断开连接过程。</b><span>6 个要点</span></span><span class="p num">23</span></div><div class="toc-item" data-goto="24"><span class="n num">23</span><span class="t"><b>TCP 如何保证传输的可靠性？</b><span>6 个要点</span></span><span class="p num">24</span></div><div class="toc-item" data-goto="25"><span class="n num">24</span><span class="t"><b>解释 TCP 的拥塞控制机制。</b><span>6 个要点</span></span><span class="p num">25</span></div><div class="toc-item" data-goto="26"><span class="n num">25</span><span class="t"><b>为什么说 UDP 适合实时应用，如视频会议或在线游戏？</b><span>6 个要点</span></span><span class="p num">26</span></div><div class="toc-item" data-goto="27"><span class="n num">26</span><span class="t"><b>描述一种情况，你会选择 UDP 而不是 TCP。</b><span>6 个要点</span></span><span class="p num">27</span></div><div class="toc-item" data-goto="28"><span class="n num">27</span><span class="t"><b>在网络编程中，如何处理 TCP 粘包问题？</b><span>6 个要点</span></span><span class="p num">28</span></div><div class="toc-item" data-goto="29"><span class="n num">28</span><span class="t"><b>WebSocket 协议的主要特点是什么？</b><span>6 个要点</span></span><span class="p num">29</span></div><div class="toc-item" data-goto="30"><span class="n num">29</span><span class="t"><b>描述 WebSocket 的握手过程。</b><span>6 个要点</span></span><span class="p num">30</span></div><div class="toc-item" data-goto="31"><span class="n num">30</span><span class="t"><b>如何在前端应用中实现与 WebSocket 服务器的连接？</b><span>6 个要点</span></span><span class="p num">31</span></div><div class="toc-item" data-goto="32"><span class="n num">31</span><span class="t"><b>WebSocket 连接如何处理心跳和断线重连？</b><span>6 个要点</span></span><span class="p num">32</span></div><div class="toc-item" data-goto="33"><span class="n num">32</span><span class="t"><b>WebSocket 与轮询（Polling）和长轮询（Long-Polling）</b><span>6 个要点</span></span><span class="p num">33</span></div><div class="toc-item" data-goto="34"><span class="n num">33</span><span class="t"><b>讲述一下如何使用 WebSocket API 实现一个简单的聊天应用。</b><span>6 个要点</span></span><span class="p num">34</span></div></div>
+</section>
+<section class="slide" data-title="第 1 题">
+  <div class="eyebrow reveal">Q01 / 流程</div>
+  <h2 class="title reveal">描述 HTTP 请求的整个过程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>一次 HTTP 请求是客户端与服务器按请求响应模型交换报文的过程，底层依赖 TCP 连接。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>域名解析：</b><p>先在浏览器与系统缓存中查找域名对应的 IP，未命中则经本地 DNS 逐级向根、顶级域与权威服务器查询。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>建立连接：</b><p>拿到 IP 后与服务器三次握手建立 TCP 连接，HTTPS 还要额外完成 TLS 握手协商密钥。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>发送请求：</b><p>浏览器构建请求报文，包含请求行、请求头与请求体，通过连接发送给服务器。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>接收响应：</b><p>服务器处理后返回状态码、响应头与响应体，客户端解析并渲染页面。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>连接可能保持存活以供后续请求复用，浏览器解析 HTML 时还会继续发起图片、脚本等子资源请求。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 2 题">
+  <div class="eyebrow reveal">Q02 / 流程</div>
+  <h2 class="title reveal">在浏览器中输入 URL 到页面加载完成的过程中，涉及到哪些 HTTP 相关的技术或流程？请详细描述。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>整个过程涵盖 DNS 解析、TCP 连接、TLS 握手、HTTP 请求响应、缓存判定与页面资源加载。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>解析：</b><p>先解析 URL 得到协议、域名、端口与路径，再经 DNS 查询得到目标 IP 地址。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>连接：</b><p>通过三次握手建立 TCP 连接，HTTPS 场景还需 TLS 握手验证证书并协商对称密钥。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>缓存：</b><p>浏览器先查强缓存与协商缓存，命中就直接用本地副本，跳过网络传输。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>请求：</b><p>发起 HTTP 请求拿到 HTML，浏览器边解析边遇到子资源继续发起请求。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>HTTP2 会在一条连接上多路复用这些请求，最后执行脚本、构建渲染树并合成页面。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 3 题">
+  <div class="eyebrow reveal">Q03 / 对比</div>
+  <h2 class="title reveal">HTTP 请求方法有哪些？POST 和 GET 的区别是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>常见方法有 GET、POST、PUT、DELETE、HEAD、OPTIONS 与 PATCH，分别对应查询、提交、更新与删除等语义。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>GET：</b><p>用于获取资源，参数拼在 URL 上，可被缓存与收藏，具备幂等性与安全性。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>POST：</b><p>用于提交数据，参数放在请求体中，通常不被缓存，非幂等，会产生新的资源或状态。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>传输：</b><p>GET 参数受 URL 长度限制且暴露在地址栏，POST 理论上无长度限制，但两者默认都不加密。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>编码：</b><p>GET 只允许 ASCII 字符，POST 支持多种编码类型，也能传输二进制数据。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>能指出 GET 同样可以带请求体、POST 在特定条件下也可能被缓存这些例外，体现不被常识绑架的理解。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 4 题">
+  <div class="eyebrow reveal">Q04 / 流程</div>
+  <h2 class="title reveal">什么是 HTTP 持久连接（HTTP Keep-Alive）？它如何工作？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>持久连接指一条 TCP 连接上可连续发送多个请求与响应，避免每个请求都重新握手。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>背景：</b><p>HTTP1.0 默认使用短连接，每次请求都要三次握手与四次挥手，开销很大。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>工作方式：</b><p>HTTP1.1 默认开启持久连接，请求头带连接保持字段，服务器响应后不立即关闭连接。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>复用：</b><p>客户端与服务器在同一连接上串行发送多个请求，降低延迟并减少同时建立的连接数。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>控制：</b><p>可通过超时时间与最大请求数控制连接生命周期，达到上限或超时后关闭。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>HTTP2 用多路复用在同一连接上并行处理请求，进一步缓解队头阻塞，是持久连接的演进。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 5 题">
+  <div class="eyebrow reveal">Q05 / ANSWER</div>
+  <h2 class="title reveal">解释 HTTP 状态码 200、301、404、500 分别表示什么意思？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>状态码是服务器对请求结果的三位数字分类，200 成功、301 永久重定向、404 资源不存在、500 服务端错误。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>200：</b><p>请求成功且响应体携带了所请求的资源，是最常见的成功状态。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>301：</b><p>永久重定向，资源已永久迁移，浏览器与搜索引擎会更新缓存并记住新地址。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>404：</b><p>服务器找不到请求的资源，可能是路径写错或资源已被删除。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>500：</b><p>服务器内部错误，代码异常或配置问题导致请求无法完成。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>可延伸 302 是临时重定向不会更新书签、304 表示协商缓存命中，并说清 3xx 与 4xx 5xx 的分类逻辑。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 6 题">
+  <div class="eyebrow reveal">Q06 / 对比</div>
+  <h2 class="title reveal">HTTP 和 HTTPS 的主要区别是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>HTTPS 是 HTTP 加 TLS 加密层，核心差异集中在安全性、端口与连接开销上。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>加密：</b><p>HTTP 明文传输，HTTPS 对传输内容加密，可以有效防止被窃听与篡改。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>认证：</b><p>HTTPS 通过数字证书验证服务器身份，降低遭遇中间人攻击的风险。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>端口：</b><p>HTTP 默认使用 80 端口，HTTPS 默认使用 443 端口。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>性能：</b><p>HTTPS 需要额外的 TLS 握手与加解密开销，现代硬件与会话复用已大幅降低这一成本。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>HTTPS 并非绝对安全，证书校验失败仍可能被劫持，前端还应配合安全 Cookie 与严格传输安全头。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 7 题">
+  <div class="eyebrow reveal">Q07 / ANSWER</div>
+  <h2 class="title reveal">HTTPS 如何保证传输的安全性？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>HTTPS 通过证书认证、密钥协商与对称加密三管齐下，实现身份认证、机密性与完整性。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>身份认证：</b><p>服务器出示可信机构签发的证书，客户端验证域名与有效期，确认通信对象真实身份。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>密钥交换：</b><p>用非对称加密协商出会话密钥，避免密钥本身在传输过程中被窃取。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>对称加密：</b><p>后续通信使用会话密钥加解密数据，兼顾安全性与传输性能。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>完整性：</b><p>用消息认证码校验数据，任何中途篡改都能被发现并拒绝。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>这是典型的混合加密体系，非对称算法只用于握手阶段，大量数据传输交给更高效的对称算法。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 8 题">
+  <div class="eyebrow reveal">Q08 / ANSWER</div>
+  <h2 class="title reveal">什么是 SSL/TLS 协议？它们在 HTTPS 中扮演什么角色？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>SSL 是 TLS 的前身，TLS 是工作在传输层与应用层之间的安全协议，为 HTTPS 提供加密通道。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>所处位置：</b><p>位于 TCP 与 HTTP 之间，对应用层透明，HTTP 报文先经 TLS 加密再交给 TCP 传输。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>握手阶段：</b><p>客户端与服务器协商加密套件、验证证书并生成会话密钥。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>记录阶段：</b><p>把数据分块加密并附加认证信息，保证机密性与完整性。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>版本演进：</b><p>SSL 已被废弃，主流是 TLS1.2 与 TLS1.3，后者握手更快且移除了不安全算法。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>TLS1.3 把握手压缩到一次往返，同时默认启用更安全的加密套件，是性能与安全的双重提升。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 9 题">
+  <div class="eyebrow reveal">Q09 / ANSWER</div>
+  <h2 class="title reveal">证书颁发机构（CA）在 HTTPS 中起什么作用？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>CA 是数字证书的签发与认证机构，充当公钥可信度的担保人，解决公钥分发中的信任问题。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>签发：</b><p>验证申请者身份后，用自身私钥对包含站点公钥与域名信息的证书进行签名。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>信任链：</b><p>浏览器内置根证书，逐级验证中间证书与站点证书，形成完整信任链。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>吊销：</b><p>私钥泄露时 CA 可吊销证书，浏览器通过吊销列表或在线状态查询获知。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>风险：</b><p>若 CA 被攻破或错误签发，攻击者可伪造站点证书，因此引入了证书透明日志进行监督。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>自签名证书不在信任链中，浏览器会发出警告，开发环境可手动信任但生产环境绝不可用。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 10 题">
+  <div class="eyebrow reveal">Q10 / ANSWER</div>
+  <h2 class="title reveal">HTTP2 相比于 HTTP1 有哪些主要改进？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>HTTP2 用二进制分帧、多路复用、头部压缩与服务器推送，解决 HTTP1 的队头阻塞与冗余开销。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>二进制分帧：</b><p>把报文拆成二进制帧，解析更高效且不易出错。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>多路复用：</b><p>同一连接上多个请求与响应流并行传输互不阻塞，无需建立多条连接。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>头部压缩：</b><p>使用专门算法压缩重复出现的请求头，显著减少传输字节数。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>服务器推送：</b><p>服务器可主动把客户端可能需要的资源推送过去，减少往返等待。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>HTTP2 解决了应用层队头阻塞，但 TCP 层的队头阻塞依旧存在，这正是 HTTP3 改用 UDP 的动因。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 11 题">
+  <div class="eyebrow reveal">Q11 / ANSWER</div>
+  <h2 class="title reveal">如何通过 HTTP 头信息控制缓存？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>HTTP 缓存分强缓存与协商缓存，通过响应头设定策略、请求头发起校验。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>强缓存：</b><p>Cache-Control 的 max-age 指定资源有效期，期间直接使用本地副本，不发送网络请求。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>协商缓存：</b><p>缓存过期后带上实体标识或最后修改时间向服务器发起校验。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>304：</b><p>资源未变化时服务器返回 304，客户端沿用本地副本，只传输头部非常节省流量。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>指令：</b><p>no-cache 表示每次都要协商，no-store 表示完全不缓存，must-revalidate 要求过期必须校验。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>实践中给带哈希的文件名设长缓存时间，给 HTML 设不缓存，兼顾性能与更新及时性。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 12 题">
+  <div class="eyebrow reveal">Q12 / 对比</div>
+  <h2 class="title reveal">解释 HTTP3 的主要特点和改进，它与 HTTP2 相比有哪些不同？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>HTTP3 基于 QUIC 协议并运行在 UDP 之上，核心改进是解决 TCP 队头阻塞并降低握手延迟。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>传输层：</b><p>用 QUIC 替代 TCP，在用户态实现可靠传输与拥塞控制。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>无队头阻塞：</b><p>不同数据流相互独立传输，某条流丢包不会阻塞其他流。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>握手优化：</b><p>把传输握手与 TLS 握手合并，首次连接一次往返即可建立安全通道。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>连接迁移：</b><p>用连接标识替代四元组，网络切换时连接不必断开重建。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>QUIC 在用户态实现便于快速迭代，并默认集成 TLS1.3，安全性与灵活性都更强。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 13 题">
+  <div class="eyebrow reveal">Q13 / 流程</div>
+  <h2 class="title reveal">CDN 的基本工作原理是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>CDN 把源站资源缓存到全球边缘节点，让用户就近获取内容，降低延迟并减轻源站压力。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>调度：</b><p>用户访问加速域名时，DNS 通过别名记录把请求导向智能调度系统。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>选点：</b><p>调度系统根据地理位置、运营商与节点负载选出最优边缘节点并返回给用户。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>缓存命中：</b><p>边缘节点有资源副本且未过期就直接返回，否则回源拉取并缓存。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>回源：</b><p>多级缓存逐级向上查找，最终回到源站，结果再沿路径缓存下来。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>现代 CDN 还承担协议优化与安全职责，例如在边缘终止加密连接、抵御攻击与限速。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 14 题">
+  <div class="eyebrow reveal">Q14 / ANSWER</div>
+  <h2 class="title reveal">使用 CDN 有哪些显著的优势和潜在的缺点？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>优势是加速访问、降低源站负载与提升可用性，缺点在于成本、缓存一致性与排障复杂度。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>加速：</b><p>用户就近访问边缘节点，减少跨地域传输带来的延迟与丢包。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>减负：</b><p>大部分请求在边缘被拦截，源站带宽和计算压力显著下降。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>高可用：</b><p>节点冗余与故障转移让单点故障不至于造成整站不可用。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>缺点：</b><p>缓存更新存在延迟可能导致数据不一致，配置与排障链路更长，同时需要额外费用。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>动态内容很难被缓存，CDN 更擅长静态资源，刷新不及时可用版本号或主动清除缓存解决。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 15 题">
+  <div class="eyebrow reveal">Q15 / 流程</div>
+  <h2 class="title reveal">在前端项目中如何选择和使用 CDN 来优化资源加载？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>CDN 适合托管静态资源与第三方库，选择时重点看节点覆盖、协议支持与回源策略。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>资源选择：</b><p>图片、字体、脚本与样式等不常变化的静态资源最适合放在 CDN 上。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>第三方库：</b><p>用公共 CDN 引入常用库有机会命中其他站点的缓存，但要权衡稳定性与可控性。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>独立域名：</b><p>使用独立 CDN 域名可增加浏览器并发连接数，并避免每次请求都携带主站 Cookie。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>策略：</b><p>开启压缩、设置合理缓存时间，配合资源哈希文件名实现长效缓存。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>重要资源要有本地备份与故障降级方案，避免 CDN 不可用时直接白屏。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 16 题">
+  <div class="eyebrow reveal">Q16 / ANSWER</div>
+  <h2 class="title reveal">如果 CDN 节点宕机，如何确保网站内容的可用性？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>思路是多级冗余与快速切换，包括调度剔除故障节点、回源兜底以及客户端降级。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>健康检查：</b><p>调度系统持续探测节点状态，发现异常立即把它从解析列表中移除。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>多节点：</b><p>同区域配置多个节点或多厂商服务，故障时把流量切到健康节点。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>回源兜底：</b><p>节点无法服务时请求可回源到源站，牺牲部分速度换取可用性。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>客户端降级：</b><p>前端监听资源加载失败事件，自动切换到备用域名或本地内置资源。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>关键是避免单点依赖，同时配套监控告警与自动化的故障转移演练。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 17 题">
+  <div class="eyebrow reveal">Q17 / ANSWER</div>
+  <h2 class="title reveal">什么是 DNS 服务器？它的作用是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>DNS 是分布式域名解析系统，把人类可读的域名翻译成机器可识别的 IP 地址。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>作用：</b><p>屏蔽复杂 IP，支持负载均衡与故障切换，让站点迁移时域名保持不变。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>层级：</b><p>根服务器、顶级域服务器、权威服务器与本地递归服务器分工协作。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>记录：</b><p>常见记录有指向 IPv4 的地址记录、指向 IPv6 的记录、别名记录与邮件交换记录。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>缓存：</b><p>各级解析器会按存活时间缓存查询结果，减少逐级查询的开销。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>DNS 查询以 UDP 居多，解析失败或被劫持会导致无法访问或访问到错误站点。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 18 题">
+  <div class="eyebrow reveal">Q18 / 流程</div>
+  <h2 class="title reveal">DNS 解析过程是什么？请从输入网址到浏览器开始加载页面的过程进行描述。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>从输入网址到页面开始加载，DNS 解析会经历本地缓存查询、递归查询与逐级迭代查询。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>本地缓存：</b><p>先查浏览器缓存与操作系统缓存，命中则直接得到 IP 地址。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>递归查询：</b><p>未命中则请求本地 DNS 服务器，由它代替客户端完成后续所有查询。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>迭代查询：</b><p>本地服务器依次询问根、顶级域与权威服务器，最终拿到目标 IP。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>返回缓存：</b><p>结果返回客户端并按存活时间缓存，浏览器随后发起 TCP 连接和 HTTP 请求。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>别名记录会让查询多一跳，DNS 解析耗时可通过预解析与合理缓存来优化。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 19 题">
+  <div class="eyebrow reveal">Q19 / 流程</div>
+  <h2 class="title reveal">什么是 DNS 预解析（DNS Prefetching）？在前端优化中如何应用它？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>DNS 预解析是让浏览器提前解析可能用到的域名并缓存结果，减少真正请求时的延迟。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>原理：</b><p>在页面空闲时提前完成域名查询甚至连接准备，点击链接时省去解析往返。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>用法：</b><p>可在 HTML 中用 link 标签声明要预解析的域名，也可通过响应头告知浏览器。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>场景：</b><p>页面中跨域的图片、脚本、接口域名与外链都适合做预解析。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>进阶：</b><p>还可进一步做预连接，提前完成 TCP 握手与加密协商，优化效果更强。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>不宜滥用，过多预解析会占用资源，应只针对确定会用到的高频域名。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 20 题">
+  <div class="eyebrow reveal">Q20 / 对比</div>
+  <h2 class="title reveal">TCP 和 UDP 的基本区别是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>TCP 面向连接且可靠有序，UDP 无连接且不保证送达，二者的取舍在可靠性与速度之间。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>连接：</b><p>TCP 通信前需要三次握手建立连接，UDP 无需建连可直接发送数据报。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>可靠性：</b><p>TCP 有确认、重传、排序与流量控制，UDP 只尽最大努力交付。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>开销：</b><p>TCP 头部较大且需维护连接状态，UDP 头部很小且无状态。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>传输方式：</b><p>TCP 面向字节流不保留消息边界，UDP 面向报文并保留报文边界。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>TCP 适合文件传输与网页请求，UDP 适合实时通信与广播发现场景。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 21 题">
+  <div class="eyebrow reveal">Q21 / 时序</div>
+  <h2 class="title reveal">描述 TCP 的三次握手。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>三次握手用于确认双方收发能力正常并协商初始序列号，防止旧连接请求突然到达造成错误。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>第一次：</b><p>客户端发送同步报文并带上初始序列号，进入已发送状态。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>第二次：</b><p>服务器回送同步加确认报文，确认客户端序列号并带上自己的初始序列号。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>第三次：</b><p>客户端再发确认报文回应服务器序列号，双方进入连接已建立状态。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>为何三次：</b><p>两次握手无法确认客户端的接收能力，也无法防止失效的连接请求被服务器误接受。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>第三次握手时已可携带应用数据，TLS 握手则在 TCP 连接建立之后才开始。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 22 题">
+  <div class="eyebrow reveal">Q22 / 流程</div>
+  <h2 class="title reveal">解释 TCP 的四次挥手断开连接过程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>四次挥手用于优雅关闭双向连接，因为 TCP 是全双工的，两个方向都要单独关闭。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>第一次：</b><p>主动方发送终止报文，表示自己不再发送数据，但仍可接收数据。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>第二次：</b><p>被动方回送确认，此时主动方到被动方的方向关闭，被动方仍可继续发送。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>第三次：</b><p>被动方数据发送完毕后也发出终止报文，表示自己同样不再发送。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>第四次：</b><p>主动方回送确认，经过时间等待状态后连接彻底关闭。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>主动方要等待两倍报文最大存活时间，确保最后一个确认到达并让旧报文在网络中消散。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 23 题">
+  <div class="eyebrow reveal">Q23 / ANSWER</div>
+  <h2 class="title reveal">TCP 如何保证传输的可靠性？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>TCP 通过序列号、确认应答、超时重传、流量控制与拥塞控制共同保证可靠传输。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>编号确认：</b><p>每个字节都有序列号，接收方用确认号告知已经收到的数据位置。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>重传：</b><p>发送方超时未收到确认就重发，收到多个重复确认时还会触发快速重传。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>校验：</b><p>首部与数据都带校验和，检测出损坏的报文会被直接丢弃。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>排序去重：</b><p>接收方按序列号重组数据，并丢弃重复到达的报文。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>流量控制用滑动窗口防止接收方被淹没，拥塞控制则防止网络本身过载。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 24 题">
+  <div class="eyebrow reveal">Q24 / ANSWER</div>
+  <h2 class="title reveal">解释 TCP 的拥塞控制机制。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>拥塞控制通过动态调整发送窗口，避免过多数据注入网络导致路由器过载与大规模丢包。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>慢启动：</b><p>拥塞窗口从一个较小值开始，每收到确认就翻倍增长，快速探测可用带宽。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>拥塞避免：</b><p>达到慢启动阈值后改为线性增长，谨慎逼近网络容量上限。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>快重传：</b><p>收到三个重复确认就立即重传丢失报文，不必等待超时计时器到期。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>快恢复：</b><p>不回到慢启动，而是把窗口减半后继续线性增长，维持较高吞吐。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>若发生超时则把窗口降为一并重回慢启动，要能区分超时与重复确认所代表的严重程度。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 25 题">
+  <div class="eyebrow reveal">Q25 / ANSWER</div>
+  <h2 class="title reveal">为什么说 UDP 适合实时应用，如视频会议或在线游戏？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>UDP 低延迟、无连接、无重传与无拥塞控制，更适合能容忍少量丢包却不能容忍延迟的场景。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>无连接：</b><p>无需握手建连即可发送数据，起始延迟很低。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>无重传：</b><p>不会因等待重传导致数据过时，迟到的数据对实时场景已无意义。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>开销小：</b><p>头部简单且无需维护连接状态，单位时间内能发送更多数据。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>支持组播：</b><p>可一对多发送，适合视频会议与直播分发。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>实时应用通常在 UDP 之上自行实现轻量可靠性与抖动缓冲，按需在延迟和完整之间取舍。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 26 题">
+  <div class="eyebrow reveal">Q26 / ANSWER</div>
+  <h2 class="title reveal">描述一种情况，你会选择 UDP 而不是 TCP。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>当业务更看重低延迟与实时性、能接受少量丢包，或需要广播组播时，会选择 UDP。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>场景一：</b><p>实时音视频通话，偶尔丢一帧画面可以接受，但延迟过高会严重损害体验。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>场景二：</b><p>在线游戏的位置同步，旧的玩家状态过期后重传已没有意义。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>场景三：</b><p>域名查询与设备发现，请求响应短小且常需要一对多分发。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>代价：</b><p>需要在应用层自行处理丢包、乱序与流量控制，实现复杂度更高。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>也可举物联网传感器上报的例子，海量小包场景下 UDP 的轻量优势非常明显。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 27 题">
+  <div class="eyebrow reveal">Q27 / ANSWER</div>
+  <h2 class="title reveal">在网络编程中，如何处理 TCP 粘包问题？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>TCP 是字节流协议不保留消息边界，多次发送的数据可能被合并或拆分，需由应用层定义边界。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>成因：</b><p>发送方缓冲区批量发送、接收方读取不及时或报文段大小限制都会造成粘包。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>定长方案：</b><p>约定每条消息固定长度，接收方按固定字节切分，实现简单但浪费空间。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>分隔符方案：</b><p>在消息末尾加特殊分隔符，接收方按分隔符拆分，注意内容中出现分隔符时要转义。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>长度前缀：</b><p>在消息头部写入包体长度，接收方先读长度再读对应字节，是最常用的方案。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>UDP 不存在粘包因为它保留报文边界，粘包的根本解决靠应用层协议设计。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 28 题">
+  <div class="eyebrow reveal">Q28 / ANSWER</div>
+  <h2 class="title reveal">WebSocket 协议的主要特点是什么？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>WebSocket 在单个 TCP 连接上提供全双工通信，服务器可主动推送数据，适合实时交互。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>全双工：</b><p>客户端与服务器可同时收发数据，无需反复发起请求询问。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>连接复用：</b><p>一次握手建立长连接，后续通信不必重复携带完整头部，开销很小。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>协议升级：</b><p>通过 HTTP 握手升级协议，复用常规端口，穿透性较好。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>数据格式：</b><p>支持文本与二进制帧，头部开销小并可对长消息分片传输。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>浏览器同源策略仍需服务端校验来源，且协议本身不处理心跳与重连，这些要应用层自行实现。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 29 题">
+  <div class="eyebrow reveal">Q29 / 流程</div>
+  <h2 class="title reveal">描述 WebSocket 的握手过程。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>WebSocket 连接以一次 HTTP 升级请求开始，服务器确认后协议从 HTTP 切换为 WebSocket。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>客户端请求：</b><p>发送带升级头的 HTTP 请求，声明要升级到 websocket，并携带随机生成的密钥。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>服务器响应：</b><p>返回状态码 101 表示协议切换，并基于客户端密钥与固定字符串算出响应密钥。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>客户端校验：</b><p>验证响应密钥正确，确认对方确实是 WebSocket 服务器而不是误响应。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>建立连接：</b><p>握手完成后双方按帧格式收发数据，HTTP 的请求响应模型不再适用。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>握手阶段还能协商子协议与压缩扩展，用于业务协议选择与流量优化。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 30 题">
+  <div class="eyebrow reveal">Q30 / ANSWER</div>
+  <h2 class="title reveal">如何在前端应用中实现与 WebSocket 服务器的连接？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>前端用浏览器原生的连接对象创建实例，监听打开、消息、关闭与错误四类事件即可完成通信。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>创建连接：</b><p>传入服务地址，协议使用无加密的 ws 或加密的 wss，建立连接。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>事件监听：</b><p>打开事件确认连接就绪，消息事件接收推送，关闭事件处理断线，错误事件记录异常。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>发送数据：</b><p>连接打开后调用发送方法传文本或二进制数据，状态未就绪时发送会报错。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>关闭连接：</b><p>主动调用关闭方法并约定关闭码，让服务器也能优雅释放资源。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>要建立连接状态机与待发消息队列，避免连接尚未就绪就发送数据导致消息丢失。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 31 题">
+  <div class="eyebrow reveal">Q31 / ANSWER</div>
+  <h2 class="title reveal">WebSocket 连接如何处理心跳和断线重连？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>心跳用于探测连接是否存活，重连用于在异常断开后恢复通信，二者配合保障长连接稳定。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>心跳机制：</b><p>客户端定时发送探测消息，服务器返回回应，若超时未收到回应则判定连接已死亡。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>保活作用：</b><p>心跳还能让中间设备不因长时间空闲而主动断开连接。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>重连策略：</b><p>检测到关闭或心跳超时后按退避策略延迟重连，避免瞬间大量重试冲击服务器。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>状态恢复：</b><p>重连成功后要重新订阅频道并补发必要数据，通常用消息序号实现去重。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>重连要设置最大次数并加入随机抖动，防止所有客户端在同一时刻重连形成风暴。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 32 题">
+  <div class="eyebrow reveal">Q32 / 对比</div>
+  <h2 class="title reveal">WebSocket 与轮询（Polling）和长轮询（Long-Polling）之间有何区别？</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>轮询是客户端反复发请求，长轮询是请求挂起等待数据，WebSocket 是长连接上的双向实时推送。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>普通轮询：</b><p>定时发送请求询问是否有新数据，实现简单但请求多、延迟取决于间隔且浪费带宽。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>长轮询：</b><p>服务器在没有数据时挂起请求，有数据才返回，减少请求次数但仍需反复建连。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>WebSocket：</b><p>一次握手后连接长期保持，服务器可随时推送，延迟最低且开销最小。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>对比：</b><p>轮询兼容性最好，WebSocket 需要服务端与中间网络设备支持协议升级。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>WebSocket 适合高频双向场景如聊天与协同编辑，低频场景用长轮询实现更简洁。</p></div></div></div>
+</section>
+<section class="slide" data-title="第 33 题">
+  <div class="eyebrow reveal">Q33 / ANSWER</div>
+  <h2 class="title reveal">讲述一下如何使用 WebSocket API 实现一个简单的聊天应用。</h2>
+  <div class="rule reveal"></div>
+  <div class="list reveal" style="flex:1;min-height:0"><div class="list-row"><span class="idx num">01</span><div class="body"><b>结论：</b><p>聊天应用由连接管理、消息收发、界面渲染与断线恢复四个部分构成。</p></div></div><div class="list-row"><span class="idx num">02</span><div class="body"><b>建立连接：</b><p>页面加载时创建连接对象，监听打开事件后更新在线状态并进入可发送状态。</p></div></div><div class="list-row"><span class="idx num">03</span><div class="body"><b>发送消息：</b><p>用户提交输入内容后把消息序列化为文本发送，同时清空输入框。</p></div></div><div class="list-row"><span class="idx num">04</span><div class="body"><b>接收消息：</b><p>监听消息事件解析服务器推送，把新消息追加到列表并自动滚动到底部。</p></div></div><div class="list-row"><span class="idx num">05</span><div class="body"><b>界面展示：</b><p>消息按发送方区分样式，可附带时间戳与发送状态，营造完整体验。</p></div></div><div class="list-row"><span class="idx num">06</span><div class="body"><b>加分点：</b><p>要处理断线重连与消息补发，并对用户输入做转义防止脚本注入，切换房间时先取消旧订阅。</p></div></div></div>
+</section>
+<section class="slide section" data-title="结尾">
+  <div class="eyebrow reveal">THE END · 进阶篇</div>
+  <h2 class="reveal" style="font-size:clamp(28px,5vw,58px);line-height:1.5;max-width:1000px">
+    面试答得好，不是背得多，<br><span style="color:var(--accent)">而是把「为什么」讲清楚。</span>
+  </h2>
+  <div class="desc reveal" style="margin-top:36px">六、计算机网络面试题　|　共 33 题</div>
+</section>
+
+<nav class="nav">
+  <button id="prev" aria-label="上一页">‹</button>
+  <span class="counter num" id="counter">01 / 01</span>
+  <button id="next" aria-label="下一页">›</button>
+</nav>
+<div class="hint">← → / 空格 / 滑动翻页</div>
+<div class="backhome"><a href="../index.html">← 返回目录</a></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

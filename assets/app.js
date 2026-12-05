@@ -83,9 +83,15 @@
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
 
-  // 目录跳转
+  // 目录跳转（同页）
   document.querySelectorAll('[data-goto]').forEach(el => {
     el.addEventListener('click', () => go(parseInt(el.dataset.goto, 10) - 1));
+  });
+
+  // 跨页跳转（首页 -> 子页）
+  document.querySelectorAll('[data-href]').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => { location.href = el.dataset.href; });
   });
 
   // 键盘
