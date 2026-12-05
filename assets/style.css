@@ -143,6 +143,26 @@ strong,.hl{color:var(--accent);font-weight:700}
 .backhome{position:fixed;left:20px;bottom:20px;z-index:20}
 .backhome a{color:var(--muted);font-size:13px;text-decoration:none;letter-spacing:.05em;transition:color .25s}
 .backhome a:hover{color:var(--accent)}
+/* 首页阶段入口卡片与开始按钮 */
+.stage-cards{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.stage-card{
+  display:flex;flex-direction:column;gap:6px;min-width:150px;
+  padding:18px 22px;background:var(--surface);border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:8px;cursor:pointer;
+  transition:transform .25s var(--ease),border-color .25s,background .25s;
+}
+.stage-card:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--surface-2)}
+.stage-card .num{font-size:26px;color:var(--accent-2);line-height:1}
+.stage-card b{font-size:19px;color:#fff}
+.stage-card>span:last-child{font-size:13px;color:var(--muted)}
+.start-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:30px;padding:14px 34px;width:max-content;
+  background:var(--accent);color:var(--bg);font-weight:800;font-size:17px;
+  border-radius:6px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s;
+}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(99,167,212,.32)}
+.start-btn:active{transform:scale(.97)}
 
 /* ============ 入场动效 ============ */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
