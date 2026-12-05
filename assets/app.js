@@ -12,6 +12,34 @@
   let current = 0;
   let locked = false;
 
+  // 把每页内容包进 slide-inner，便于整体缩放适配
+  slides.forEach(s => {
+    const inner = document.createElement('div');
+    inner.className = 'slide-inner';
+    while (s.firstChild) inner.appendChild(s.firstChild);
+    s.appendChild(inner);
+  });
+
+  // 计算每页缩放比：内容高度超出可用高度时等比缩小，避免溢出/滚动
+  function fitSlides() {
+    slides.forEach(s => {
+      const inner = s.firstElementChild;
+      if (!inner) return;
+      inner.style.setProperty('--fit', '1');
+      const cs = getComputedStyle(s);
+      const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const needed = inner.scrollHeight;
+      if (needed > avail && needed > 0) {
+        const f = Math.max(0.5, avail / needed);
+        inner.style.setProperty('--fit', f.toFixed(4));
+        // 缩放后补偿宽度，保持水平铺满
+        inner.style.width = (100 / f) + '%';
+      } else {
+        inner.style.width = '100%';
+      }
+    });
+  }
+
   // 页码点导航
   const dots = slides.map((_, i) => {
     const d = document.createElement('i');
@@ -100,11 +128,21 @@
     window.setTimeout(() => { wheelLock = false; }, 550);
   }, { passive: true });
 
+  // 视口变化时重新计算适配
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(fitSlides, 150);
+  });
+
   // 初始定位：支持 #12 直接跳到第 12 页
   const hash = parseInt(location.hash.replace('#', ''), 10);
   if (hash >= 1 && hash <= total) current = hash - 1;
+  fitSlides();
+  // 字体加载完成后再算一次（字体变化会影响文本高度）
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlides);
   render();
 
   // 暴露给控制台便于调试
-  window.__slides = { go, next, prev, total };
+  window.__slides = { go, next, prev, total, fitSlides };
 })();
