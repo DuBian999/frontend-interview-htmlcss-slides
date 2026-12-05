@@ -1,0 +1,110 @@
+(function () {
+  'use strict';
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+
+  let current = 0;
+  let locked = false;
+
+  // 页码点导航
+  const dots = slides.map((_, i) => {
+    const d = document.createElement('i');
+    d.title = slides[i].dataset.title || ('第 ' + (i + 1) + ' 页');
+    d.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function render() {
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === current);
+      s.classList.toggle('prev', i < current);
+      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+      // 重置滚动位置
+      if (i !== current) s.scrollTop = 0;
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i === current));
+    counter.textContent = pad(current + 1) + ' / ' + pad(total);
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    prevBtn.style.opacity = current === 0 ? '.35' : '1';
+    nextBtn.style.opacity = current === total - 1 ? '.35' : '1';
+    // URL hash 同步，便于分享定位
+    if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(index) {
+    const next = Math.max(0, Math.min(total - 1, index));
+    if (next === current) return;
+    locked = true;
+    current = next;
+    render();
+    window.setTimeout(() => { locked = false; }, 420);
+  }
+
+  const next = () => go(current + 1);
+  const prev = () => go(current - 1);
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+
+  // 目录跳转
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => go(parseInt(el.dataset.goto, 10) - 1));
+  });
+
+  // 键盘
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(total - 1); break;
+      default: break;
+    }
+  });
+
+  // 触摸滑动
+  let touchY = null, touchX = null;
+  document.addEventListener('touchstart', e => {
+    touchY = e.changedTouches[0].clientY;
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchY === null) return;
+    const dy = e.changedTouches[0].clientY - touchY;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) {
+      dy < 0 ? next() : prev();
+    }
+    touchY = touchX = null;
+  }, { passive: true });
+
+  // 鼠标滚轮（节流）
+  let wheelLock = false;
+  window.addEventListener('wheel', e => {
+    if (wheelLock || locked) return;
+    if (Math.abs(e.deltaY) < 18) return;
+    wheelLock = true;
+    e.deltaY > 0 ? next() : prev();
+    window.setTimeout(() => { wheelLock = false; }, 550);
+  }, { passive: true });
+
+  // 初始定位：支持 #12 直接跳到第 12 页
+  const hash = parseInt(location.hash.replace('#', ''), 10);
+  if (hash >= 1 && hash <= total) current = hash - 1;
+  render();
+
+  // 暴露给控制台便于调试
+  window.__slides = { go, next, prev, total };
+})();
