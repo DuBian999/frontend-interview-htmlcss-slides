@@ -191,3 +191,117 @@ strong,.hl{color:var(--accent);font-weight:700}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ============ 图解组件（数据驱动生成） ============ */
+.diagram-wrap{
+  background:linear-gradient(135deg,rgba(19,38,59,.6),rgba(11,21,33,.4));
+  border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:12px;
+  flex:0 0 auto;
+}
+.diagram-cap,.detail-cap{
+  font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700;
+  text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.diagram-cap::before{content:"";width:14px;height:2px;background:var(--accent)}
+.detail-cap{margin:4px 0 6px;color:var(--muted)}
+.dg{font-size:13px}
+
+/* 流程链 */
+.dg-flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.dg-node{
+  flex:1;min-width:120px;background:var(--surface-2);border:1px solid var(--accent-dim);
+  border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;position:relative;
+}
+.dg-step{font-size:11px;color:var(--accent);font-weight:700;font-family:"Barlow Condensed",sans-serif}
+.dg-node b{color:#fff;font-size:14px;line-height:1.3}
+.dg-node small{color:var(--muted);font-size:11px;line-height:1.45}
+.dg-arrow{align-self:center;color:var(--accent);font-size:18px;flex:0 0 auto}
+
+/* 分层 */
+.dg-layer{
+  margin:0 auto 6px;background:linear-gradient(90deg,var(--accent-dim),var(--surface-2));
+  border:1px solid var(--accent-dim);border-radius:6px;padding:8px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.dg-layer b{color:#fff;font-size:13px;white-space:nowrap}
+.dg-layer span{color:var(--ink-2);font-size:11px;text-align:right;line-height:1.4}
+
+/* 对比 */
+.dg-compare{display:flex;align-items:stretch;gap:10px}
+.dg-cmp-col{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.dg-cmp-l{border-left:3px solid var(--accent)}
+.dg-cmp-r{border-left:3px solid var(--accent-2)}
+.dg-cmp-row{display:flex;flex-direction:column;gap:2px}
+.dg-cmp-row b{color:#fff;font-size:13px}
+.dg-cmp-row span{color:var(--muted);font-size:11px;line-height:1.4}
+.dg-vs{align-self:center;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.05em}
+
+/* 时间线 */
+.dg-timeline{display:flex;flex-direction:column;gap:0}
+.dg-tl-row{display:flex;gap:12px;position:relative;padding-bottom:9px}
+.dg-tl-row:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--accent-dim)}
+.dg-tl-dot{
+  flex:0 0 23px;height:23px;border-radius:50%;background:var(--accent-dim);color:#fff;
+  display:grid;place-items:center;font-size:11px;font-weight:700;position:relative;z-index:1;
+}
+.dg-tl-body{flex:1;display:flex;flex-direction:column;gap:2px}
+.dg-tl-body b{color:#fff;font-size:13px}
+.dg-tl-body span{color:var(--muted);font-size:11px;line-height:1.45}
+
+/* 卡片网格 */
+.dg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dg-card{
+  background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--accent);
+  border-radius:6px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;
+}
+.dg-card-n{font-size:11px;color:var(--accent);font-weight:700;font-family:"Barlow Condensed",sans-serif}
+.dg-card b{color:#fff;font-size:13px;line-height:1.3}
+.dg-card span{color:var(--muted);font-size:11px;line-height:1.45}
+
+/* 中心辐射 */
+.dg-hub{display:flex;align-items:center;gap:18px}
+.dg-hub-core{
+  flex:0 0 auto;min-width:96px;max-width:130px;padding:16px 10px;border-radius:50%;
+  background:var(--accent);color:var(--bg);font-weight:800;font-size:14px;text-align:center;line-height:1.4;
+}
+.dg-hub-spokes{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.dg-spoke{background:var(--surface);border-left:2px solid var(--accent-2);border-radius:4px;padding:7px 10px;display:flex;flex-direction:column;gap:2px}
+.dg-spoke b{color:#fff;font-size:12px}
+.dg-spoke span{color:var(--muted);font-size:11px;line-height:1.4}
+
+@media(max-width:760px){
+  .diagram-wrap{padding:10px 12px}
+  .dg-flow{flex-direction:column}
+  .dg-arrow{align-self:flex-start;transform:rotate(90deg)}
+  .dg-compare{flex-direction:column}
+  .dg-vs{align-self:center}
+  .dg-hub{flex-direction:column}
+}
+
+/* 卡片语义角色配色 */
+.dg-card.role-core{border-top-color:#63A7D4;background:linear-gradient(180deg,rgba(99,167,212,.12),var(--surface))}
+.dg-card.role-principle{border-top-color:#4DA3FF}
+.dg-card.role-practice{border-top-color:#7FB069}
+.dg-card.role-bonus{border-top-color:#D9A441}
+.dg-card.role-point{border-top-color:#5B7185}
+
+/* 结构化知识图（四层认知带） */
+.dg-structure{display:flex;flex-direction:column;gap:6px}
+.dg-band{display:flex;align-items:stretch;gap:12px;border-radius:6px;padding:8px 12px;background:var(--surface)}
+.dg-band-label{
+  flex:0 0 84px;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  font-size:13px;font-weight:800;color:#fff;line-height:1.3;
+}
+.dg-band-label small{font-size:10px;color:var(--muted);font-weight:400}
+.dg-band-cells{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dg-band-cell{display:flex;flex-direction:column;gap:2px;padding:4px 0}
+.dg-band-cell b{font-size:12px;color:#fff}
+.dg-band-cell span{font-size:11px;color:var(--muted);line-height:1.4}
+.dg-band.role-core{border-left:3px solid #63A7D4;background:linear-gradient(90deg,rgba(99,167,212,.14),var(--surface))}
+.dg-band.role-principle{border-left:3px solid #4DA3FF}
+.dg-band.role-practice{border-left:3px solid #7FB069}
+.dg-band.role-bonus{border-left:3px solid #D9A441}
+@media(max-width:760px){
+  .dg-band{flex-direction:column;gap:6px}
+  .dg-band-label{flex:none;flex-direction:row;align-items:baseline;gap:8px}
+}
