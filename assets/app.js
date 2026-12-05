@@ -40,12 +40,12 @@
     });
   }
 
-  // 页码点导航
+  // 页码点导航（dots 容器可选，缺失时跳过，避免脚本中断）
   const dots = slides.map((_, i) => {
     const d = document.createElement('i');
     d.title = slides[i].dataset.title || ('第 ' + (i + 1) + ' 页');
     d.addEventListener('click', () => go(i));
-    dotsWrap.appendChild(d);
+    if (dotsWrap) dotsWrap.appendChild(d);
     return d;
   });
 
